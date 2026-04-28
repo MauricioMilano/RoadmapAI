@@ -78,14 +78,20 @@ Requirements:
 }
 
 export function generateSummaryPrompt(topicTitle: string, topicContent?: string): string {
-  return `Write a concise summary of: "${topicTitle}"
-${topicContent ? `\nContext: ${topicContent}\n` : ''}
+  return `You are an experienced teacher preparing a detailed lesson for your students on the topic: "${topicTitle}"
+${topicContent ? `\nAdditional context: ${topicContent}\n` : ''}
 
-Return ONLY a plain text summary (no markdown, no JSON) that:
-- Is 2-3 paragraphs
-- Covers the most important points
-- Is written in clear, educational language
-- Can be understood by a beginner`;
+Write a thorough educational explanation covering the following aspects:
+1. **Core concepts** – explain the fundamental ideas clearly.
+2. **Why it matters** – connect the topic to real-world relevance.
+3. **Step-by-step breakdown** – break down the topic into logical, easy-to-follow steps.
+4. **Examples** – include practical examples to illustrate key points.
+5. **Common pitfalls** – mention typical mistakes or misunderstandings.
+6. **Takeaways** – summarize the most important points your student should remember.
+
+Write in a friendly, encouraging tone as if you are teaching a class. Use clear language, avoid unnecessary jargon, and make the content engaging. The explanation should be detailed enough that a beginner can understand it, but also valuable for someone with some background.
+
+Return ONLY the plain text explanation (no markdown, no JSON). Aim for a comprehensive but concise lesson (3-5 paragraphs).`;
 }
 
 export function answerQuestionPrompt(question: string, context?: string): string {
