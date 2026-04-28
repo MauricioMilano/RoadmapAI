@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from '@/components/ui/dropdown-menu';
 import { useAI } from '@/hooks/useAI';
 import { generateSummaryPrompt } from '@/lib/prompts';
-import { Loader2, Save, Edit, Trash2, FileText } from 'lucide-react';
+import { Loader2, Save, Edit, Trash2, FileText, MoreHorizontal } from 'lucide-react';
 
 interface SavedSummary {
   topicId: string;
@@ -115,42 +121,49 @@ export function SummaryTab({
         </span>
       </Button>
 
-      {/* Generated summary */}
+      {/* Generated summary card */}
       {generatedSummary && (
-        <div className="space-y-3">
-          <div className="p-4 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100">
+        <div className="relative p-4 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100">
+          {/* Dropdown menu */}
+          <div className="absolute top-3 right-3">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-white/60">
+                  <MoreHorizontal className="w-4 h-4 text-slate-500" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="rounded-lg border-slate-200">
+                {isEditing ? (
+                  <DropdownMenuItem onClick={handleSave} className="gap-2 cursor-pointer">
+                    <Save className="w-3.5 h-3.5 text-emerald-600" />
+                    Salvar
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem onClick={handleEdit} className="gap-2 cursor-pointer">
+                    <Edit className="w-3.5 h-3.5 text-indigo-600" />
+                    Editar
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem onClick={handleDelete} className="gap-2 cursor-pointer text-red-600">
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Excluir
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Summary content */}
+          {isEditing ? (
             <Textarea
-              readOnly={!isEditing}
               value={summaryText}
               onChange={(e) => setSummaryText(e.target.value)}
-              className={`min-h-[160px] text-sm leading-relaxed bg-white/80 resize-none rounded-lg ${
-                isEditing ? 'border-indigo-300' : 'border-transparent'
-              }`}
+              className="min-h-[160px] text-sm leading-relaxed bg-white/80 resize-none rounded-lg border-indigo-300"
             />
-          </div>
-          <div className="flex gap-2">
-            {isEditing ? (
-              <>
-                <Button onClick={handleSave} className="flex-1 gap-1.5 rounded-xl" size="sm">
-                  <Save className="w-3.5 h-3.5" />
-                  Salvar
-                </Button>
-                <Button variant="outline" onClick={handleCancelEditing} size="sm" className="rounded-xl">
-                  Cancelar
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button variant="outline" onClick={handleEdit} className="flex-1 gap-1.5 rounded-xl" size="sm">
-                  <Edit className="w-3.5 h-3.5" />
-                  Editar
-                </Button>
-                <Button variant="destructive" onClick={handleDelete} size="sm" className="rounded-xl">
-                  <Trash2 className="w-3.5 h-3.5" />
-                </Button>
-              </>
-            )}
-          </div>
+          ) : (
+            <p className="text-sm leading-relaxed text-slate-700 whitespace-pre-wrap pr-10">
+              {summaryText}
+            </p>
+          )}
         </div>
       )}
 
