@@ -1,38 +1,53 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { useRoadmaps } from '@/contexts/RoadmapContext';
-import { useAuth } from '@/contexts/AuthContext';
 import { useRoadmapGenerator } from '@/hooks/useRoadmapGenerator';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent } from '@/components/ui/card';
-import { Map, Plus, ArrowRight, Loader2, BookOpen, Brain, Sparkles, TrendingUp, Zap } from 'lucide-react';
+import { Map, Plus, ArrowRight, Loader2, BookOpen, Brain, Sparkles, TrendingUp, Zap, XCircle } from 'lucide-react';
 import type { Roadmap } from '@/types';
 
 export default function Index() {
   const navigate = useNavigate();
   const { roadmaps, isGenerating, error, setError } = useRoadmaps();
-  const { isConfigured, hasPassword, isAuthenticated } = useAuth();
-  const { generate } = useRoadmapGenerator();
+  const { generate, abort } = useRoadmapGenerator();
   const [topic, setTopic] = useState('');
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   const handleGenerate = useCallback(async () => {
     if (!topic.trim()) return;
     setError(null);
-    const roadmap = await generate(topic);
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    const roadmap = await generate(topic, controller.signal);
     if (roadmap) {
       setTopic('');
       navigate(`/roadmap/${roadmap.id}`);
     }
+
+    abortControllerRef.current = null;
   }, [topic, generate, navigate, setError]);
+
+  const handleCancel = useCallback(() => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    abort();
+  }, [abort]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      handleGenerate();
+      if (!isGenerating) {
+        handleGenerate();
+      }
     }
   };
 
@@ -88,23 +103,40 @@ export default function Index() {
               onKeyDown={handleKeyDown}
               placeholder="e.g., Machine Learning, React, Piano..."
               className="flex-1 bg-white/10 border-white/20 text-white placeholder:text-indigo-300 focus-visible:ring-white/30"
+              disabled={isGenerating}
             />
-            <Button
-              onClick={handleGenerate}
-              disabled={!topic.trim() || isGenerating}
-              className="bg-white text-indigo-700 hover:bg-indigo-50 rounded-xl px-4"
-            >
-              {isGenerating ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
+            {isGenerating ? (
+              <Button
+                onClick={handleCancel}
+                variant="outline"
+                className="bg-red-500/20 border-red-400/40 text-red-200 hover:bg-red-500/30 hover:text-red-100 rounded-xl px-3"
+              >
+                <XCircle className="w-4 h-4" />
+              </Button>
+            ) : (
+              <Button
+                onClick={handleGenerate}
+                disabled={!topic.trim() || isGenerating}
+                className="bg-white text-indigo-700 hover:bg-indigo-50 rounded-xl px-4"
+              >
                 <Zap className="w-4 h-4" />
-              )}
-            </Button>
+              </Button>
+            )}
           </div>
           {isGenerating && (
-            <div className="mt-3 flex items-center gap-2 text-xs text-indigo-200">
-              <Loader2 className="w-3 h-3 animate-spin" />
-              Generating your roadmap...
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs text-indigo-200">
+                <Loader2 className="w-3 h-3 animate-spin" />
+                Generating your roadmap...
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleCancel}
+                className="text-xs text-indigo-300 hover:text-white hover:bg-indigo-600/50 h-7 px-2 rounded-lg"
+              >
+                Cancel
+              </Button>
             </div>
           )}
           {error && (
@@ -201,31 +233,6 @@ export default function Index() {
             <p className="text-sm text-slate-500 max-w-[260px] mx-auto">
               Type a topic above and let AI create a structured learning path for you
             </p>
-          </div>
-        )}
-
-        {/* Config reminder */}
-        {!isConfigured && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-            <div className="flex items-start gap-3">
-              <div className="p-1.5 rounded-lg bg-amber-100">
-                <Zap className="w-4 h-4 text-amber-600" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-sm font-medium text-amber-800">Configure your AI provider</h4>
-                <p className="text-xs text-amber-700 mt-0.5">
-                  Set up an OpenAI-compatible provider to generate roadmaps
-                </p>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => navigate('/config')}
-                  className="mt-2 border-amber-300 text-amber-800 hover:bg-amber-100 rounded-xl text-xs h-8"
-                >
-                  Go to Settings
-                </Button>
-              </div>
-            </div>
           </div>
         )}
       </div>

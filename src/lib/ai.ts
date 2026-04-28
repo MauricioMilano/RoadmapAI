@@ -8,10 +8,15 @@ interface AIResponse {
 export async function callAI(
   messages: { role: 'system' | 'user' | 'assistant'; content: string }[],
   provider: AIProvider,
-  onChunk?: (chunk: string) => void
+  onChunk?: (chunk: string) => void,
+  signal?: AbortSignal
 ): Promise<AIResponse> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 60000);
+  
+  // Support external abort signal
+  if (signal) {
+    signal.addEventListener('abort', () => controller.abort());
+  }
 
   try {
     const url = `${provider.baseUrl.replace(/\/$/, '')}/chat/completions`;
@@ -32,8 +37,6 @@ export async function callAI(
       body: JSON.stringify(body),
       signal: controller.signal,
     });
-
-    clearTimeout(timeout);
 
     if (!response.ok) {
       const errorText = await response.text().catch(() => 'Unknown error');
@@ -78,9 +81,8 @@ export async function callAI(
     const content = data.choices?.[0]?.message?.content || '';
     return { content };
   } catch (error: unknown) {
-    clearTimeout(timeout);
     if (error instanceof DOMException && error.name === 'AbortError') {
-      return { content: '', error: 'Request timed out after 60 seconds' };
+      return { content: '', error: 'Generation cancelled' };
     }
     return {
       content: '',

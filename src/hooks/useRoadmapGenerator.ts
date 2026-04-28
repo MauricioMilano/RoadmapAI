@@ -61,11 +61,11 @@ function buildRoadmap(data: any, topic: string): Roadmap {
 }
 
 export function useRoadmapGenerator() {
-  const { sendMessage, isLoading, error } = useAI();
+  const { sendMessage, isLoading, error, abort } = useAI();
   const { generateRoadmap, setGenerating, setError } = useRoadmaps();
 
   const generate = useCallback(
-    async (topic: string): Promise<Roadmap | null> => {
+    async (topic: string, signal?: AbortSignal): Promise<Roadmap | null> => {
       if (!topic.trim()) return null;
 
       setGenerating(true);
@@ -73,9 +73,11 @@ export function useRoadmapGenerator() {
 
       try {
         const prompt = generateRoadmapPrompt(topic);
-        const content = await sendMessage([
-          { role: 'user', content: prompt },
-        ]);
+        const content = await sendMessage(
+          [{ role: 'user', content: prompt }],
+          undefined,
+          signal
+        );
 
         if (!content) {
           setError('Failed to generate roadmap. Check your AI provider configuration.');
@@ -101,5 +103,5 @@ export function useRoadmapGenerator() {
     [sendMessage, generateRoadmap, setGenerating, setError]
   );
 
-  return { generate, isLoading, error };
+  return { generate, isLoading, error, abort };
 }
