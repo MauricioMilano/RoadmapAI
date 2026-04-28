@@ -7,6 +7,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu';
+import ReactMarkdown from 'react-markdown';
 import { useAI } from '@/hooks/useAI';
 import { generateSummaryPrompt } from '@/lib/prompts';
 import { Loader2, Save, Edit, Trash2, FileText, MoreHorizontal } from 'lucide-react';
@@ -160,9 +161,9 @@ export function SummaryTab({
               className="min-h-[160px] text-sm leading-relaxed bg-white/80 resize-none rounded-lg border-indigo-300"
             />
           ) : (
-            <p className="text-sm leading-relaxed text-slate-700 whitespace-pre-wrap pr-10">
-              {summaryText}
-            </p>
+            <div className="prose prose-sm prose-indigo max-w-none text-slate-700 pr-10">
+              <ReactMarkdown>{summaryText}</ReactMarkdown>
+            </div>
           )}
         </div>
       )}

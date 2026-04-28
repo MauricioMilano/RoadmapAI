@@ -89,7 +89,7 @@ Write a thorough explanation as if you were teaching a student one-on-one. Inclu
 4. **Common Pitfalls** – Point out typical mistakes or misunderstandings beginners often have.
 5. **Key Takeaways** – Summarize the most important points to remember.
 
-Write in a warm, encouraging tone. Use plain language and avoid unnecessary jargon. The response should be 3-5 paragraphs long, well-structured, and ready to be read by a student.`;
+Write in a warm, encouraging tone. Use plain language and avoid unnecessary jargon. The response should be 3-5 paragraphs long, well-structured, and formatted using **Markdown** (headings, bold, lists, code blocks if needed). Return ONLY the Markdown text, no additional commentary.`;
 }
 
 export function answerQuestionPrompt(question: string, context?: string): string {
@@ -102,5 +102,7 @@ Provide a helpful, educational response that:
 - Explains concepts clearly
 - Uses examples when helpful
 - Encourages further learning
-- Is appropriate for a student level`;
+- Is appropriate for a student level
+
+Format your answer using Markdown where appropriate.`;
 }
