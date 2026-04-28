@@ -11,7 +11,6 @@ export async function callAI(
   onChunk?: (chunk: string) => void
 ): Promise<AIResponse> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 60000);
 
   try {
     const url = `${provider.baseUrl.replace(/\/$/, '')}/chat/completions`;
@@ -32,8 +31,6 @@ export async function callAI(
       body: JSON.stringify(body),
       signal: controller.signal,
     });
-
-    clearTimeout(timeout);
 
     if (!response.ok) {
       const errorText = await response.text().catch(() => 'Unknown error');
@@ -78,10 +75,6 @@ export async function callAI(
     const content = data.choices?.[0]?.message?.content || '';
     return { content };
   } catch (error: unknown) {
-    clearTimeout(timeout);
-    if (error instanceof DOMException && error.name === 'AbortError') {
-      return { content: '', error: 'Request timed out after 60 seconds' };
-    }
     return {
       content: '',
       error: error instanceof Error ? error.message : 'Unknown error occurred',
