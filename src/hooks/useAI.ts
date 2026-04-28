@@ -1,4 +1,4 @@
-import { useCallback, useState, useRef } from 'react';
+import { useCallback, useState } from 'react';
 import { callAI } from '@/lib/ai';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -6,13 +6,11 @@ export function useAI() {
   const { provider } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const abortControllerRef = useRef<AbortController | null>(null);
 
   const sendMessage = useCallback(
     async (
       messages: { role: 'system' | 'user' | 'assistant'; content: string }[],
-      onChunk?: (chunk: string) => void,
-      signal?: AbortSignal
+      onChunk?: (chunk: string) => void
     ): Promise<string> => {
       if (!provider) {
         setError('No AI provider configured');
@@ -22,17 +20,8 @@ export function useAI() {
       setIsLoading(true);
       setError(null);
 
-      // Create a controller for this request
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-
       try {
-        // Combine control signals: if external signal aborts, ours also aborts
-        if (signal) {
-          signal.addEventListener('abort', () => controller.abort());
-        }
-
-        const result = await callAI(messages, provider, onChunk, controller.signal);
+        const result = await callAI(messages, provider, onChunk);
         if (result.error) {
           setError(result.error);
           return '';
@@ -44,19 +33,10 @@ export function useAI() {
         return '';
       } finally {
         setIsLoading(false);
-        abortControllerRef.current = null;
       }
     },
     [provider]
   );
 
-  const abort = useCallback(() => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-      abortControllerRef.current = null;
-      setIsLoading(false);
-    }
-  }, []);
-
-  return { sendMessage, isLoading, error, abort };
+  return { sendMessage, isLoading, error };
 }
