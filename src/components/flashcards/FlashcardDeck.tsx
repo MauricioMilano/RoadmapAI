@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { Flashcard } from './Flashcard';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { X, ChevronLeft, ChevronRight, RotateCcw, Sparkles } from 'lucide-react';
+import { X, RotateCcw, Sparkles } from 'lucide-react';
 import type { Flashcard as FlashcardType } from '@/types';
 
 interface FlashcardDeckProps {
@@ -14,21 +14,26 @@ interface FlashcardDeckProps {
 export function FlashcardDeck({ flashcards, onClose, onUpdateFlashcard }: FlashcardDeckProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [completed, setCompleted] = useState<string[]>([]);
+  const [isFlippingBack, setIsFlippingBack] = useState(false);
 
   const currentCard = flashcards[currentIndex];
   const progress = ((currentIndex + 1) / flashcards.length) * 100;
 
-  const handleRate = useCallback(
-    (confidence: 1 | 2 | 3 | 4 | 5) => {
-      onUpdateFlashcard(currentCard.id, confidence);
+  const handleNext = useCallback(() => {
+    if (!currentCard) return;
+    setIsFlippingBack(true);
+
+    // Wait for flip-back animation (500ms) to finish before advancing
+    setTimeout(() => {
       setCompleted(prev => [...prev, currentCard.id]);
+      onUpdateFlashcard(currentCard.id, 3); // default confidence
 
       if (currentIndex < flashcards.length - 1) {
-        setTimeout(() => setCurrentIndex(prev => prev + 1), 300);
+        setCurrentIndex(prev => prev + 1);
       }
-    },
-    [currentCard, currentIndex, flashcards.length, onUpdateFlashcard]
-  );
+      setIsFlippingBack(false);
+    }, 500);
+  }, [currentCard, currentIndex, flashcards.length, onUpdateFlashcard]);
 
   const handleRestart = () => {
     setCurrentIndex(0);
@@ -97,7 +102,12 @@ export function FlashcardDeck({ flashcards, onClose, onUpdateFlashcard }: Flashc
       </div>
 
       <div className="flex-1 flex items-center justify-center px-4">
-        <Flashcard flashcard={currentCard} onRate={handleRate} />
+        <Flashcard
+          key={currentIndex}
+          flashcard={currentCard}
+          onNext={handleNext}
+          isFlippingBack={isFlippingBack}
+        />
       </div>
     </div>
   );

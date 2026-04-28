@@ -1,18 +1,30 @@
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { ChevronRight } from 'lucide-react';
 import type { Flashcard as FlashcardType } from '@/types';
 
 interface FlashcardProps {
   flashcard: FlashcardType;
-  onRate: (confidence: 1 | 2 | 3 | 4 | 5) => void;
+  onNext: () => void;
+  isFlippingBack?: boolean;
 }
 
-export function Flashcard({ flashcard, onRate }: FlashcardProps) {
+export function Flashcard({ flashcard, onNext, isFlippingBack }: FlashcardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   const handleClick = () => {
-    if (!isFlipped) {
+    if (!isFlipped && !isFlippingBack) {
       setIsFlipped(true);
     }
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsFlipped(false);
+    // Wait for flip-back animation (500ms) before advancing
+    setTimeout(() => {
+      onNext();
+    }, 500);
   };
 
   return (
@@ -42,27 +54,15 @@ export function Flashcard({ flashcard, onRate }: FlashcardProps) {
       </div>
 
       {isFlipped && (
-        <div className="mt-6">
-          <p className="text-xs font-medium text-slate-500 text-center mb-3">
-            How well did you know this?
-          </p>
-          <div className="flex justify-center gap-2">
-            {[
-              { value: 1 as const, label: 'Not at all', color: 'bg-red-100 text-red-700 hover:bg-red-200' },
-              { value: 2 as const, label: 'Hard', color: 'bg-orange-100 text-orange-700 hover:bg-orange-200' },
-              { value: 3 as const, label: 'Okay', color: 'bg-amber-100 text-amber-700 hover:bg-amber-200' },
-              { value: 4 as const, label: 'Easy', color: 'bg-lime-100 text-lime-700 hover:bg-lime-200' },
-              { value: 5 as const, label: 'Perfect', color: 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' },
-            ].map(btn => (
-              <button
-                key={btn.value}
-                onClick={() => onRate(btn.value)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${btn.color}`}
-              >
-                {btn.label}
-              </button>
-            ))}
-          </div>
+        <div className="mt-4 flex justify-center">
+          <Button
+            onClick={handleNext}
+            className="rounded-xl px-6"
+            disabled={isFlippingBack}
+          >
+            Next
+            <ChevronRight className="w-4 h-4 ml-1" />
+          </Button>
         </div>
       )}
     </div>

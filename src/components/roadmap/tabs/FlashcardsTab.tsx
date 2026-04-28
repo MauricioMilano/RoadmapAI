@@ -27,6 +27,7 @@ export function FlashcardsTab({
   const [customPrompt, setCustomPrompt] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [completed, setCompleted] = useState<string[]>([]);
+  const [isFlippingBack, setIsFlippingBack] = useState(false);
 
   const generation = getGeneration(topicId, 'flashcards');
   const isGenerating = generation?.isLoading ?? false;
@@ -39,13 +40,18 @@ export function FlashcardsTab({
     }
   }, [flashcards]);
 
-  const handleRate = (confidence: 1 | 2 | 3 | 4 | 5) => {
+  const handleNext = () => {
     if (!flashcards) return;
     const currentCard = flashcards[currentIndex];
-    setCompleted(prev => [...prev, currentCard.id]);
-    if (currentIndex < flashcards.length - 1) {
-      setTimeout(() => setCurrentIndex(prev => prev + 1), 300);
-    }
+    setIsFlippingBack(true);
+
+    setTimeout(() => {
+      setCompleted(prev => [...prev, currentCard.id]);
+      if (currentIndex < flashcards.length - 1) {
+        setCurrentIndex(prev => prev + 1);
+      }
+      setIsFlippingBack(false);
+    }, 500);
   };
 
   const handleRestart = () => {
@@ -103,7 +109,11 @@ export function FlashcardsTab({
         </div>
         <Progress value={progress} className="h-1" />
 
-        <Flashcard flashcard={currentCard} onRate={handleRate} />
+        <Flashcard
+          flashcard={currentCard}
+          onNext={handleNext}
+          isFlippingBack={isFlippingBack}
+        />
       </div>
     );
   }
