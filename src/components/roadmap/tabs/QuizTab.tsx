@@ -1,12 +1,13 @@
-import { useState, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Progress } from '@/components/ui/progress';
 import { MultipleChoice } from '@/components/quiz/MultipleChoice';
 import { EssayQuestion } from '@/components/quiz/EssayQuestion';
+import { useGeneration } from '@/contexts/GenerationContext';
 import { useAI } from '@/hooks/useAI';
 import { generateQuizPrompt } from '@/lib/prompts';
-import { Loader2, Brain, ChevronLeft, ChevronRight, Trophy, Maximize2 } from 'lucide-react';
+import { Loader2, Brain, Maximize2 } from 'lucide-react';
 import type { Question, QuizResult } from '@/types';
 
 interface QuizTabProps {
@@ -24,61 +25,26 @@ export function QuizTab({
   onQuizComplete,
   onExpand,
 }: QuizTabProps) {
+  const { getGeneration, startGeneration } = useGeneration();
   const { sendMessage } = useAI();
   const [customPrompt, setCustomPrompt] = useState('');
-  const [questions, setQuestions] = useState<Question[] | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<Record<string, string>>({});
   const [showResults, setShowResults] = useState(false);
 
-  const handleGenerate = async () => {
-    setIsGenerating(true);
-    const basePrompt = generateQuizPrompt(topicTitle, topicContent);
-    const finalPrompt = customPrompt
-      ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
-      : basePrompt;
-    const content = await sendMessage([{ role: 'user', content: finalPrompt }]);
+  const generation = getGeneration(topicId, 'quiz');
+  const isGenerating = generation?.isLoading ?? false;
+  const questions = generation?.result as Question[] | undefined;
 
-    if (content) {
-      try {
-        const parsed = JSON.parse(content);
-        const withIds: Question[] = parsed.map((q: any, i: number) => ({
-          id: `${topicId}-q-${i}`,
-          type: q.type,
-          question: q.question,
-          options: q.options,
-          correctAnswer: q.correctAnswer,
-        }));
-        setQuestions(withIds);
-        setCurrentIndex(0);
-        setAnswers({});
-        setFeedback({});
-        setShowResults(false);
-      } catch {
-        const match = content.match(/\[[\s\S]*\]/);
-        if (match) {
-          try {
-            const parsed = JSON.parse(match[0]);
-            const withIds: Question[] = parsed.map((q: any, i: number) => ({
-              id: `${topicId}-q-${i}`,
-              type: q.type,
-              question: q.question,
-              options: q.options,
-              correctAnswer: q.correctAnswer,
-            }));
-            setQuestions(withIds);
-            setCurrentIndex(0);
-            setAnswers({});
-            setFeedback({});
-            setShowResults(false);
-          } catch {}
-        }
-      }
+  useEffect(() => {
+    if (questions) {
+      setCurrentIndex(0);
+      setAnswers({});
+      setFeedback({});
+      setShowResults(false);
     }
-    setIsGenerating(false);
-  };
+  }, [questions]);
 
   const handleAnswer = useCallback(
     async (questionId: string, answer: string) => {
@@ -123,12 +89,10 @@ export function QuizTab({
       total: questions.length,
       timestamp: Date.now(),
     });
-
     setShowResults(true);
   };
 
   const handleReset = () => {
-    setQuestions(null);
     setCurrentIndex(0);
     setAnswers({});
     setFeedback({});
@@ -143,7 +107,7 @@ export function QuizTab({
     return (
       <div className="flex flex-col items-center justify-center py-8 px-4">
         <div className="p-4 rounded-full bg-indigo-50 w-fit mb-4">
-          <Trophy className="w-8 h-8 text-indigo-600" />
+          <Brain className="w-8 h-8 text-indigo-600" />
         </div>
         <h3 className="text-lg font-bold text-slate-900 mb-1">Quiz Complete!</h3>
         <p className="text-3xl font-bold text-indigo-600 mb-1">
@@ -216,7 +180,7 @@ export function QuizTab({
   return (
     <div className="space-y-4">
       <Textarea
-        placeholder="Prompt personalizado para o quiz (opcional)"
+        placeholder="Custom prompt for quiz (optional)"
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
         className="min-h-[52px] text-xs resize-none rounded-xl border-slate-200 focus:border-amber-300"
@@ -225,7 +189,13 @@ export function QuizTab({
       <Button
         variant="outline"
         className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-amber-300 hover:bg-amber-50/50 text-slate-700"
-        onClick={handleGenerate}
+        onClick={async () => {
+          const basePrompt = generateQuizPrompt(topicTitle, topicContent);
+          const finalPrompt = customPrompt
+            ? `${basePrompt}\n\nUser custom instructions: ${customPrompt}`
+            : basePrompt;
+          await startGeneration(topicId, 'quiz', finalPrompt);
+        }}
         disabled={isGenerating}
       >
         {isGenerating ? (
@@ -234,7 +204,7 @@ export function QuizTab({
           <Brain className="w-4 h-4 text-amber-500" />
         )}
         <span className="text-sm">
-          {isGenerating ? 'Gerando quiz...' : 'Gerar Quiz'}
+          {isGenerating ? 'Generating quiz...' : 'Generate Quiz'}
         </span>
       </Button>
     </div>

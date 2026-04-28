@@ -7,6 +7,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { RoadmapProvider } from "@/contexts/RoadmapContext";
 import { ChatProvider } from "@/contexts/ChatContext";
 import { ProgressProvider } from "@/contexts/ProgressContext";
+import { GenerationProvider } from "@/contexts/GenerationContext";
 import Index from "./pages/Index";
 import Roadmaps from "./pages/Roadmaps";
 import RoadmapDetail from "./pages/RoadmapDetail";
@@ -23,18 +24,20 @@ const App = () => (
         <RoadmapProvider>
           <ChatProvider>
             <ProgressProvider>
-              <Toaster />
-              <Sonner />
-              <BrowserRouter>
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/roadmaps" element={<Roadmaps />} />
-                  <Route path="/roadmap/:id" element={<RoadmapDetail />} />
-                  <Route path="/chat" element={<Chat />} />
-                  <Route path="/config" element={<Config />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </BrowserRouter>
+              <GenerationProvider>
+                <Toaster />
+                <Sonner />
+                <BrowserRouter>
+                  <Routes>
+                    <Route path="/" element={<Index />} />
+                    <Route path="/roadmaps" element={<Roadmaps />} />
+                    <Route path="/roadmap/:id" element={<RoadmapDetail />} />
+                    <Route path="/chat" element={<Chat />} />
+                    <Route path="/config" element={<Config />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </BrowserRouter>
+              </GenerationProvider>
             </ProgressProvider>
           </ChatProvider>
         </RoadmapProvider>

@@ -1,9 +1,9 @@
-import { useState, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Progress } from '@/components/ui/progress';
 import { Flashcard } from '@/components/flashcards/Flashcard';
-import { useAI } from '@/hooks/useAI';
+import { useGeneration } from '@/contexts/GenerationContext';
 import { generateFlashcardsPrompt } from '@/lib/prompts';
 import { Loader2, Sparkles, RotateCcw, Maximize2 } from 'lucide-react';
 import type { Flashcard as FlashcardType } from '@/types';
@@ -21,78 +21,32 @@ export function FlashcardsTab({
   topicContent,
   onExpand,
 }: FlashcardsTabProps) {
-  const { sendMessage } = useAI();
+  const { getGeneration, startGeneration } = useGeneration();
   const [customPrompt, setCustomPrompt] = useState('');
-  const [flashcards, setFlashcards] = useState<FlashcardType[] | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [completed, setCompleted] = useState<string[]>([]);
 
-  const handleGenerate = async () => {
-    setIsGenerating(true);
-    const basePrompt = generateFlashcardsPrompt(topicTitle, topicContent);
-    const finalPrompt = customPrompt
-      ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
-      : basePrompt;
-    const content = await sendMessage([{ role: 'user', content: finalPrompt }]);
+  const generation = getGeneration(topicId, 'flashcards');
+  const isGenerating = generation?.isLoading ?? false;
+  const flashcards = generation?.result as FlashcardType[] | undefined;
 
-    if (content) {
-      try {
-        const cards = JSON.parse(content);
-        const mapped: FlashcardType[] = cards.map((c: any, i: number) => ({
-          id: `${topicId}-fc-${i}`,
-          front: c.front,
-          back: c.back,
-          topicId,
-          reviewed: false,
-          confidence: 3 as 1 | 2 | 3 | 4 | 5,
-        }));
-        setFlashcards(mapped);
-        setCurrentIndex(0);
-        setCompleted([]);
-      } catch {
-        const match = content.match(/\[[\s\S]*\]/);
-        if (match) {
-          try {
-            const cards = JSON.parse(match[0]);
-            const mapped: FlashcardType[] = cards.map((c: any, i: number) => ({
-              id: `${topicId}-fc-${i}`,
-              front: c.front,
-              back: c.back,
-              topicId,
-              reviewed: false,
-              confidence: 3 as 1 | 2 | 3 | 4 | 5,
-            }));
-            setFlashcards(mapped);
-            setCurrentIndex(0);
-            setCompleted([]);
-          } catch {}
-        }
-      }
+  useEffect(() => {
+    if (flashcards) {
+      setCurrentIndex(0);
+      setCompleted([]);
     }
-    setIsGenerating(false);
+  }, [flashcards]);
+
+  const handleRate = (confidence: 1 | 2 | 3 | 4 | 5) => {
+    if (!flashcards) return;
+    const currentCard = flashcards[currentIndex];
+    setCompleted(prev => [...prev, currentCard.id]);
+    if (currentIndex < flashcards.length - 1) {
+      setTimeout(() => setCurrentIndex(prev => prev + 1), 300);
+    }
   };
-
-  const handleRate = useCallback(
-    (confidence: 1 | 2 | 3 | 4 | 5) => {
-      if (!flashcards) return;
-      const currentCard = flashcards[currentIndex];
-      setCompleted(prev => [...prev, currentCard.id]);
-
-      if (currentIndex < flashcards.length - 1) {
-        setTimeout(() => setCurrentIndex(prev => prev + 1), 300);
-      }
-    },
-    [flashcards, currentIndex]
-  );
 
   const handleRestart = () => {
-    setCurrentIndex(0);
-    setCompleted([]);
-  };
-
-  const handleReset = () => {
-    setFlashcards(null);
     setCurrentIndex(0);
     setCompleted([]);
   };
@@ -115,7 +69,14 @@ export function FlashcardsTab({
               <RotateCcw className="w-3.5 h-3.5" />
               Review Again
             </Button>
-            <Button onClick={handleReset} variant="outline" size="sm" className="rounded-xl">
+            <Button
+              onClick={() => {
+                // TODO: clear and regenerate
+              }}
+              variant="outline"
+              size="sm"
+              className="rounded-xl"
+            >
               New Deck
             </Button>
           </div>
@@ -148,7 +109,7 @@ export function FlashcardsTab({
   return (
     <div className="space-y-4">
       <Textarea
-        placeholder="Prompt personalizado para os flashcards (opcional)"
+        placeholder="Custom prompt for flashcards (optional)"
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
         className="min-h-[52px] text-xs resize-none rounded-xl border-slate-200 focus:border-emerald-300"
@@ -157,7 +118,13 @@ export function FlashcardsTab({
       <Button
         variant="outline"
         className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 text-slate-700"
-        onClick={handleGenerate}
+        onClick={async () => {
+          const basePrompt = generateFlashcardsPrompt(topicTitle, topicContent);
+          const finalPrompt = customPrompt
+            ? `${basePrompt}\n\nUser custom instructions: ${customPrompt}`
+            : basePrompt;
+          await startGeneration(topicId, 'flashcards', finalPrompt);
+        }}
         disabled={isGenerating}
       >
         {isGenerating ? (
@@ -166,7 +133,7 @@ export function FlashcardsTab({
           <Sparkles className="w-4 h-4 text-emerald-500" />
         )}
         <span className="text-sm">
-          {isGenerating ? 'Gerando flashcards...' : 'Gerar Flashcards'}
+          {isGenerating ? 'Generating flashcards...' : 'Generate Flashcards'}
         </span>
       </Button>
     </div>
