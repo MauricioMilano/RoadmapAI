@@ -34,8 +34,8 @@ interface TopicDetailProps {
   topic: Topic | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onStartQuiz: (topicId: string) => void;
-  onStartFlashcards: (topicId: string) => void;
+  onStartQuiz: (topicId: string, topicTitle: string, customPrompt?: string) => void;
+  onStartFlashcards: (topicId: string, topicTitle: string, customPrompt?: string) => void;
   onAskQuestion: (topicId: string, topicTitle: string) => void;
 }
 
@@ -47,7 +47,7 @@ export function TopicDetail({
   onStartFlashcards,
   onAskQuestion,
 }: TopicDetailProps) {
-  const { sendMessage, isLoading } = useAI();
+  const { sendMessage } = useAI();
   const [customPrompt, setCustomPrompt] = useState('');
   const [generatedSummary, setGeneratedSummary] = useState<string | null>(null);
   const [summaryText, setSummaryText] = useState('');
@@ -62,8 +62,6 @@ export function TopicDetail({
 
   if (!topic) return null;
 
-  const isSavedForThisTopic = savedSummaries.some((s) => s.topicId === topic.id);
-
   const handleGenerateSummary = async () => {
     if (generatedSummary && !isEditing) {
       setGeneratedSummary(null);
@@ -71,7 +69,6 @@ export function TopicDetail({
     }
 
     setIsGenerating(true);
-    // Generate base prompt and append custom prompt if provided
     const basePrompt = generateSummaryPrompt(topic.title, topic.content);
     const finalPrompt = customPrompt
       ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
@@ -146,16 +143,14 @@ export function TopicDetail({
         </SheetHeader>
 
         {/* Prompt personalizado */}
-        {!generatedSummary && (
-          <div className="mt-4">
-            <Textarea
-              placeholder="Digite um prompt personalizado para refinar o resumo (opcional)"
-              value={customPrompt}
-              onChange={(e) => setCustomPrompt(e.target.value)}
-              className="min-h-[60px] text-sm"
-            />
-          </div>
-        )}
+        <div className="mt-4">
+          <Textarea
+            placeholder="Digite um prompt personalizado para refinar o resumo, quiz ou flashcards (opcional)"
+            value={customPrompt}
+            onChange={(e) => setCustomPrompt(e.target.value)}
+            className="min-h-[60px] text-sm"
+          />
+        </div>
 
         <div className="mt-4 space-y-3">
           <Button
@@ -213,20 +208,21 @@ export function TopicDetail({
             </div>
           )}
 
-          {/* Botões originais */}
+          {/* Quiz */}
           <Button
             variant="outline"
             className="w-full justify-start gap-3 h-12"
-            onClick={() => onStartQuiz(topic.id)}
+            onClick={() => onStartQuiz(topic.id, topic.title, customPrompt || undefined)}
           >
             <Brain className="w-4 h-4 text-amber-500" />
             <span>Fazer um Quiz</span>
           </Button>
 
+          {/* Flashcards */}
           <Button
             variant="outline"
             className="w-full justify-start gap-3 h-12"
-            onClick={() => onStartFlashcards(topic.id)}
+            onClick={() => onStartFlashcards(topic.id, topic.title, customPrompt || undefined)}
           >
             <Sparkles className="w-4 h-4 text-emerald-500" />
             <span>Gerar Flashcards</span>

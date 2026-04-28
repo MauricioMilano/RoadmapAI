@@ -57,10 +57,14 @@ export default function RoadmapDetail() {
     }
   }, [roadmap]);
 
-  const handleQuizTopic = useCallback(async (topicId: string, topicTitle: string) => {
+  // Quiz handler com customPrompt
+  const handleQuizTopic = useCallback(async (topicId: string, topicTitle: string, customPrompt?: string) => {
     setIsGeneratingQuiz(true);
-    const prompt = generateQuizPrompt(topicTitle);
-    const content = await sendMessage([{ role: 'user', content: prompt }]);
+    const basePrompt = generateQuizPrompt(topicTitle);
+    const finalPrompt = customPrompt
+      ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
+      : basePrompt;
+    const content = await sendMessage([{ role: 'user', content: finalPrompt }]);
 
     if (content) {
       try {
@@ -68,7 +72,6 @@ export default function RoadmapDetail() {
         setQuizQuestions(questions);
         setQuizTopicId(topicId);
       } catch {
-        // Try to extract JSON array
         const match = content.match(/\[[\s\S]*\]/);
         if (match) {
           try {
@@ -81,10 +84,14 @@ export default function RoadmapDetail() {
     setIsGeneratingQuiz(false);
   }, [sendMessage]);
 
-  const handleFlashcardsTopic = useCallback(async (topicId: string, topicTitle: string) => {
+  // Flashcards handler com customPrompt
+  const handleFlashcardsTopic = useCallback(async (topicId: string, topicTitle: string, customPrompt?: string) => {
     setIsGeneratingFlashcards(true);
-    const prompt = generateFlashcardsPrompt(topicTitle);
-    const content = await sendMessage([{ role: 'user', content: prompt }]);
+    const basePrompt = generateFlashcardsPrompt(topicTitle);
+    const finalPrompt = customPrompt
+      ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
+      : basePrompt;
+    const content = await sendMessage([{ role: 'user', content: finalPrompt }]);
 
     if (content) {
       try {
@@ -223,15 +230,13 @@ export default function RoadmapDetail() {
         topic={selectedTopic}
         open={showTopicDetail}
         onOpenChange={setShowTopicDetail}
-        onStartQuiz={(topicId) => {
+        onStartQuiz={(topicId, topicTitle, customPrompt) => {
           setShowTopicDetail(false);
-          const topic = findTopic(topicId);
-          if (topic) handleQuizTopic(topicId, topic.title);
+          handleQuizTopic(topicId, topicTitle, customPrompt);
         }}
-        onStartFlashcards={(topicId) => {
+        onStartFlashcards={(topicId, topicTitle, customPrompt) => {
           setShowTopicDetail(false);
-          const topic = findTopic(topicId);
-          if (topic) handleFlashcardsTopic(topicId, topic.title);
+          handleFlashcardsTopic(topicId, topicTitle, customPrompt);
         }}
         onAskQuestion={(topicId, topicTitle) => {
           setShowTopicDetail(false);
