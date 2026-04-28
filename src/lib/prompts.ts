@@ -81,15 +81,25 @@ export function generateSummaryPrompt(topicTitle: string, topicContent?: string)
   return `You are an expert teacher. Write a complete, engaging lesson about: "${topicTitle}"
 ${topicContent ? `\nContext: ${topicContent}\n` : ''}
 
-Write a thorough explanation as if you were teaching a student one-on-one. Include:
+Write a thorough explanation as if you were teaching a student one-on-one. Structure it like a well-written README.md file using the following Markdown elements:
 
+- Use a **level-1 heading** (#) for the title (the topic title)
+- Use **level-2 headings** (##) for major sections
+- Use **bold** and *italic* for emphasis
+- Use **numbered lists** for steps or sequences
+- Use **bullet lists** for key points
+- Use **inline code** for technical terms or commands
+- Use **code blocks** (with language) for examples
+- Use **blockquotes** for important tips or warnings
+
+Include the following sections:
 1. **Introduction** – Why this topic matters and how it connects to what they already know.
 2. **Core Concepts** – Explain the key ideas step by step, with clear definitions and analogies.
 3. **Examples** – Provide 1-2 concrete examples that illustrate the concepts in action.
 4. **Common Pitfalls** – Point out typical mistakes or misunderstandings beginners often have.
 5. **Key Takeaways** – Summarize the most important points to remember.
 
-Write in a warm, encouraging tone. Use plain language and avoid unnecessary jargon. The response should be 3-5 paragraphs long, well-structured, and formatted using **Markdown** (headings, bold, lists, code blocks if needed). Return ONLY the Markdown text, no additional commentary.`;
+Use a warm, encouraging tone. Write in Portuguese. Return ONLY the Markdown text, no additional commentary.`;
 }
 
 export function answerQuestionPrompt(question: string, context?: string): string {
