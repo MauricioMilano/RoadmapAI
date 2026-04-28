@@ -4,7 +4,7 @@ export function generateRoadmapPrompt(topic: string): string {
 Return ONLY a valid JSON object (no markdown, no code fences) with this exact structure:
 {
   "title": "Learning Roadmap: [topic]",
-  "description": "A comprehensive learning path for [topic]",
+  "description": "A detailed course description explaining what this course covers, prerequisites, target audience, and what the student will learn by the end.",
   "modules": [
     {
       "title": "Module title",
@@ -25,6 +25,7 @@ Return ONLY a valid JSON object (no markdown, no code fences) with this exact st
 }
 
 Requirements:
+- The description should be 2-4 sentences explaining the overall course, its goals, and what makes it valuable
 - Create 4-6 modules
 - Each module has 2-4 lessons
 - Each lesson has 2-4 topics
@@ -33,9 +34,10 @@ Requirements:
 - Use clear, descriptive titles`;
 }
 
-export function generateQuizPrompt(topicTitle: string, topicContent?: string): string {
+export function generateQuizPrompt(topicTitle: string, topicContent?: string, courseDescription?: string): string {
   return `Create a quiz about: "${topicTitle}"
 ${topicContent ? `\nContext: ${topicContent}\n` : ''}
+${courseDescription ? `\nCourse context: ${courseDescription}\n` : ''}
 
 Return ONLY a valid JSON array (no markdown, no code fences) with this exact structure:
 [
@@ -58,9 +60,10 @@ Requirements:
 - Questions should test understanding, not just memorization`;
 }
 
-export function generateFlashcardsPrompt(topicTitle: string, topicContent?: string): string {
+export function generateFlashcardsPrompt(topicTitle: string, topicContent?: string, courseDescription?: string): string {
   return `Create flashcards about: "${topicTitle}"
 ${topicContent ? `\nContext: ${topicContent}\n` : ''}
+${courseDescription ? `\nCourse context: ${courseDescription}\n` : ''}
 
 Return ONLY a valid JSON array (no markdown, no code fences) with this exact structure:
 [
@@ -77,9 +80,10 @@ Requirements:
 - Back should provide a complete but concise answer`;
 }
 
-export function generateSummaryPrompt(topicTitle: string, topicContent?: string): string {
+export function generateSummaryPrompt(topicTitle: string, topicContent?: string, courseDescription?: string): string {
   return `You are an expert teacher. Write a complete, engaging lesson about: "${topicTitle}"
 ${topicContent ? `\nContext: ${topicContent}\n` : ''}
+${courseDescription ? `\nCourse context: ${courseDescription}\n` : ''}
 
 Write a thorough explanation as if you were teaching a student one-on-one. Structure it like a well-written README.md file using the following Markdown elements:
 
@@ -102,10 +106,11 @@ Include the following sections:
 Use a warm, encouraging tone. Write in Portuguese. Return ONLY the Markdown text, no additional commentary.`;
 }
 
-export function answerQuestionPrompt(question: string, context?: string): string {
+export function answerQuestionPrompt(question: string, context?: string, courseDescription?: string): string {
   return `You are a knowledgeable tutor. Answer the following question clearly and thoroughly.
 
 ${context ? `Context about the topic being studied:\n${context}\n\n` : ''}
+${courseDescription ? `Course context:\n${courseDescription}\n\n` : ''}
 Student's question: ${question}
 
 Provide a helpful, educational response that:

@@ -14,6 +14,7 @@ interface QuizTabProps {
   topicId: string;
   topicTitle: string;
   topicContent?: string;
+  courseDescription?: string;
   onQuizComplete: (result: QuizResult) => void;
   onExpand?: () => void;
 }
@@ -22,6 +23,7 @@ export function QuizTab({
   topicId,
   topicTitle,
   topicContent,
+  courseDescription,
   onQuizComplete,
   onExpand,
 }: QuizTabProps) {
@@ -190,7 +192,7 @@ export function QuizTab({
         variant="outline"
         className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-amber-300 hover:bg-amber-50/50 text-slate-700"
         onClick={async () => {
-          const basePrompt = generateQuizPrompt(topicTitle, topicContent);
+          const basePrompt = generateQuizPrompt(topicTitle, topicContent, courseDescription);
           const finalPrompt = customPrompt
             ? `${basePrompt}\n\nUser custom instructions: ${customPrompt}`
             : basePrompt;

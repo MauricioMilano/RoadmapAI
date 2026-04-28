@@ -73,7 +73,7 @@ export default function RoadmapDetail() {
   // Quiz handlers
   const handleQuizTopic = useCallback(async (topicId: string, topicTitle: string, customPrompt?: string) => {
     setIsGeneratingQuiz(true);
-    const basePrompt = generateQuizPrompt(topicTitle);
+    const basePrompt = generateQuizPrompt(topicTitle, undefined, roadmap?.description);
     const finalPrompt = customPrompt
       ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
       : basePrompt;
@@ -95,11 +95,11 @@ export default function RoadmapDetail() {
       }
     }
     setIsGeneratingQuiz(false);
-  }, [sendMessage]);
+  }, [sendMessage, roadmap]);
 
   const handleFlashcardsTopic = useCallback(async (topicId: string, topicTitle: string, customPrompt?: string) => {
     setIsGeneratingFlashcards(true);
-    const basePrompt = generateFlashcardsPrompt(topicTitle);
+    const basePrompt = generateFlashcardsPrompt(topicTitle, undefined, roadmap?.description);
     const finalPrompt = customPrompt
       ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
       : basePrompt;
@@ -138,7 +138,7 @@ export default function RoadmapDetail() {
       }
     }
     setIsGeneratingFlashcards(false);
-  }, [sendMessage]);
+  }, [sendMessage, roadmap]);
 
   const handleQuizComplete = useCallback(
     (result: QuizResult) => {
@@ -252,6 +252,7 @@ export default function RoadmapDetail() {
               onQuizComplete={handleQuizComplete}
               onQuizExpand={handleQuizTopic}
               onFlashcardsExpand={handleFlashcardsTopic}
+              courseDescription={roadmap.description}
             />
           )}
         </TopicDetailSidebar>
@@ -273,6 +274,7 @@ export default function RoadmapDetail() {
         onQuizComplete={handleQuizComplete}
         onQuizExpand={handleQuizTopic}
         onFlashcardsExpand={handleFlashcardsTopic}
+        courseDescription={roadmap.description}
       />
 
       {/* Quiz Modal (expanded from tab) */}

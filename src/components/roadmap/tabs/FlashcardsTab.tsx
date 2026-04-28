@@ -12,6 +12,7 @@ interface FlashcardsTabProps {
   topicId: string;
   topicTitle: string;
   topicContent?: string;
+  courseDescription?: string;
   onExpand?: () => void;
 }
 
@@ -19,6 +20,7 @@ export function FlashcardsTab({
   topicId,
   topicTitle,
   topicContent,
+  courseDescription,
   onExpand,
 }: FlashcardsTabProps) {
   const { getGeneration, startGeneration } = useGeneration();
@@ -119,7 +121,7 @@ export function FlashcardsTab({
         variant="outline"
         className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 text-slate-700"
         onClick={async () => {
-          const basePrompt = generateFlashcardsPrompt(topicTitle, topicContent);
+          const basePrompt = generateFlashcardsPrompt(topicTitle, topicContent, courseDescription);
           const finalPrompt = customPrompt
             ? `${basePrompt}\n\nUser custom instructions: ${customPrompt}`
             : basePrompt;

@@ -47,6 +47,7 @@ interface TopicDetailContentProps {
   onQuizComplete: (result: QuizResult) => void;
   onQuizExpand?: (topicId: string, topicTitle: string, customPrompt?: string) => void;
   onFlashcardsExpand?: (topicId: string, topicTitle: string, customPrompt?: string) => void;
+  courseDescription?: string;
 }
 
 export function TopicDetailContent({
@@ -56,6 +57,7 @@ export function TopicDetailContent({
   onQuizComplete,
   onQuizExpand,
   onFlashcardsExpand,
+  courseDescription,
 }: TopicDetailContentProps) {
   const [savedSummaries, setSavedSummaries] = useState<SavedSummary[]>([]);
 
@@ -108,6 +110,7 @@ export function TopicDetailContent({
             topicId={topic.id}
             topicTitle={topic.title}
             topicContent={topic.content}
+            courseDescription={courseDescription}
             savedSummaries={savedSummaries}
             onSaveSummary={handleSaveSummary}
             onDeleteSummary={handleDeleteSummary}
@@ -119,6 +122,7 @@ export function TopicDetailContent({
             topicId={topic.id}
             topicTitle={topic.title}
             topicContent={topic.content}
+            courseDescription={courseDescription}
             onQuizComplete={onQuizComplete}
             onExpand={() => onQuizExpand?.(topic.id, topic.title)}
           />
@@ -129,6 +133,7 @@ export function TopicDetailContent({
             topicId={topic.id}
             topicTitle={topic.title}
             topicContent={topic.content}
+            courseDescription={courseDescription}
             onExpand={() => onFlashcardsExpand?.(topic.id, topic.title)}
           />
         );
@@ -138,6 +143,7 @@ export function TopicDetailContent({
             topicId={topic.id}
             topicTitle={topic.title}
             topicContent={topic.content}
+            courseDescription={courseDescription}
           />
         );
       case 'history':
@@ -173,6 +179,7 @@ interface TopicDetailSheetProps {
   onQuizComplete: (result: QuizResult) => void;
   onQuizExpand?: (topicId: string, topicTitle: string, customPrompt?: string) => void;
   onFlashcardsExpand?: (topicId: string, topicTitle: string, customPrompt?: string) => void;
+  courseDescription?: string;
 }
 
 export function TopicDetailSheet({
@@ -184,6 +191,7 @@ export function TopicDetailSheet({
   onQuizComplete,
   onQuizExpand,
   onFlashcardsExpand,
+  courseDescription,
 }: TopicDetailSheetProps) {
   if (!topic) return null;
 
@@ -216,6 +224,7 @@ export function TopicDetailSheet({
             onQuizComplete={onQuizComplete}
             onQuizExpand={onQuizExpand}
             onFlashcardsExpand={onFlashcardsExpand}
+            courseDescription={courseDescription}
           />
         </div>
       </SheetContent>

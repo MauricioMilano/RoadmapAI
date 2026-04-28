@@ -33,6 +33,7 @@ interface SummaryTabProps {
   topicId: string;
   topicTitle: string;
   topicContent?: string;
+  courseDescription?: string;
   savedSummaries: SavedSummary[];
   onSaveSummary: (summary: SavedSummary) => void;
   onDeleteSummary: (topicId: string) => void;
@@ -42,6 +43,7 @@ export function SummaryTab({
   topicId,
   topicTitle,
   topicContent,
+  courseDescription,
   savedSummaries,
   onSaveSummary,
   onDeleteSummary,
@@ -81,7 +83,7 @@ export function SummaryTab({
       setSummaryText("");
       return;
     }
-    const basePrompt = generateSummaryPrompt(topicTitle, topicContent);
+    const basePrompt = generateSummaryPrompt(topicTitle, topicContent, courseDescription);
     const finalPrompt = customPrompt
       ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
       : basePrompt;
@@ -90,7 +92,7 @@ export function SummaryTab({
 
   const handleImprove = (instruction: string) => {
     // Trigger generation with the improvement instruction
-    const basePrompt = generateSummaryPrompt(topicTitle, topicContent);
+    const basePrompt = generateSummaryPrompt(topicTitle, topicContent, courseDescription);
     const finalPrompt = `${basePrompt}\n\nImprove the text with the following instruction: ${instruction}\n\nCurrent text:\n${summaryText}`;
     startGeneration(topicId, "summary", finalPrompt);
   };

@@ -9,12 +9,14 @@ interface QuestionTabProps {
   topicId: string;
   topicTitle: string;
   topicContent?: string;
+  courseDescription?: string;
 }
 
 export function QuestionTab({
   topicId,
   topicTitle,
   topicContent,
+  courseDescription,
 }: QuestionTabProps) {
   const { sendMessage } = useAI();
   const [question, setQuestion] = useState('');
@@ -24,7 +26,7 @@ export function QuestionTab({
   const handleAsk = async () => {
     if (!question.trim()) return;
     setIsLoading(true);
-    const prompt = answerQuestionPrompt(question, topicContent || topicTitle);
+    const prompt = answerQuestionPrompt(question, topicContent || topicTitle, courseDescription);
     const content = await sendMessage([{ role: 'user', content: prompt }]);
     if (content) {
       setAnswer(content);
