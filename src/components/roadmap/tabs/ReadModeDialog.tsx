@@ -1,0 +1,191 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import ReactMarkdown from "react-markdown";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+import {
+  Loader2,
+  Edit,
+  Save,
+  X,
+  Sparkles,
+  FileText,
+  Trash2,
+} from "lucide-react";
+
+const improvementOptions = [
+  { label: "Simplify", instruction: "Rewrite this in simpler language, making it easy for a beginner to understand." },
+  { label: "Elaborate", instruction: "Expand on this explanation with more details, examples, and nuance." },
+  { label: "Make Concise", instruction: "Condense this to the essential points, removing any fluff." },
+  { label: "Traduzir para Português", instruction: "Traduza este texto para português." },
+  { label: "Translate to English", instruction: "Translate this text to English (if it's not already)." },
+];
+
+interface ReadModeDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  summaryText: string;
+  topicTitle: string;
+  onUpdateSummary: (newText: string) => void;
+  onImprove: (instruction: string) => void;
+  isGenerating: boolean;
+  onDelete: () => void;
+}
+
+export function ReadModeDialog({
+  open,
+  onOpenChange,
+  summaryText,
+  topicTitle,
+  onUpdateSummary,
+  onImprove,
+  isGenerating,
+  onDelete,
+}: ReadModeDialogProps) {
+  const [localText, setLocalText] = useState(summaryText);
+  const [isEditing, setIsEditing] = useState(false);
+
+  // Sync external text changes (e.g. after generation) into local state
+  useEffect(() => {
+    setLocalText(summaryText);
+  }, [summaryText]);
+
+  const handleSave = () => {
+    onUpdateSummary(localText);
+    setIsEditing(false);
+  };
+
+  const handleCancel = () => {
+    setLocalText(summaryText);
+    setIsEditing(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0 rounded-2xl border-slate-200 overflow-hidden">
+        {/* Header */}
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-100 shrink-0">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-2">
+              <FileText className="w-5 h-5 text-indigo-500" />
+              <DialogTitle className="text-lg font-semibold text-slate-800">
+                {topicTitle}
+              </DialogTitle>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 rounded-full hover:bg-slate-100"
+              onClick={() => onOpenChange(false)}
+            >
+              <X className="w-4 h-4 text-slate-400" />
+            </Button>
+          </div>
+        </DialogHeader>
+
+        {/* Scrollable content */}
+        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+          {isEditing ? (
+            <Textarea
+              value={localText}
+              onChange={(e) => setLocalText(e.target.value)}
+              className="min-h-[400px] text-sm leading-relaxed resize-none rounded-xl border-indigo-300 focus:border-indigo-400"
+            />
+          ) : (
+            <div className="prose prose-sm prose-indigo max-w-none text-slate-700">
+              <ReactMarkdown>{localText}</ReactMarkdown>
+            </div>
+          )}
+        </div>
+
+        {/* Actions bar */}
+        <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0 bg-slate-50/50">
+          <div className="flex items-center gap-2">
+            {isEditing ? (
+              <>
+                <Button
+                  onClick={handleSave}
+                  className="h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white gap-2"
+                >
+                  <Save className="w-4 h-4" />
+                  Save
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={handleCancel}
+                  className="h-9 rounded-xl border-slate-200 hover:bg-slate-100 gap-2"
+                >
+                  Cancel
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="outline"
+                  onClick={() => setIsEditing(true)}
+                  className="h-9 rounded-xl border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 gap-2"
+                >
+                  <Edit className="w-4 h-4 text-indigo-500" />
+                  Edit
+                </Button>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      disabled={isGenerating}
+                      className="h-9 rounded-xl border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 gap-2"
+                    >
+                      {isGenerating ? (
+                        <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
+                      ) : (
+                        <Sparkles className="w-4 h-4 text-amber-500" />
+                      )}
+                      Improve
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    align="start"
+                    className="rounded-xl border-slate-200 w-56"
+                  >
+                    {improvementOptions.map((opt) => (
+                      <DropdownMenuItem
+                        key={opt.label}
+                        onClick={() => onImprove(opt.instruction)}
+                        className="gap-2 cursor-pointer text-sm"
+                      >
+                        {opt.label}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                <Button
+                  variant="ghost"
+                  onClick={onDelete}
+                  className="h-9 rounded-xl text-red-600 hover:bg-red-50 gap-2"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Delete
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

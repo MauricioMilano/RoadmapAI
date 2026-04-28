@@ -1,16 +1,25 @@
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from '@/components/ui/dropdown-menu';
-import ReactMarkdown from 'react-markdown';
-import { useGeneration } from '@/contexts/GenerationContext';
-import { generateSummaryPrompt } from '@/lib/prompts';
-import { Loader2, Save, Edit, Trash2, FileText, MoreHorizontal } from 'lucide-react';
+} from "@/components/ui/dropdown-menu";
+import ReactMarkdown from "react-markdown";
+import { useGeneration } from "@/contexts/GenerationContext";
+import { generateSummaryPrompt } from "@/lib/prompts";
+import {
+  Loader2,
+  Save,
+  Edit,
+  Trash2,
+  FileText,
+  MoreHorizontal,
+  Maximize2,
+} from "lucide-react";
+import { ReadModeDialog } from "./ReadModeDialog";
 
 interface SavedSummary {
   topicId: string;
@@ -38,11 +47,12 @@ export function SummaryTab({
   onDeleteSummary,
 }: SummaryTabProps) {
   const { getGeneration, startGeneration, clearGeneration } = useGeneration();
-  const [customPrompt, setCustomPrompt] = useState('');
-  const [summaryText, setSummaryText] = useState('');
+  const [customPrompt, setCustomPrompt] = useState("");
+  const [summaryText, setSummaryText] = useState("");
   const [isEditing, setIsEditing] = useState(false);
+  const [readModeOpen, setReadModeOpen] = useState(false);
 
-  const generation = getGeneration(topicId, 'summary');
+  const generation = getGeneration(topicId, "summary");
   const isGenerating = generation?.isLoading ?? false;
   const generatedSummary = generation?.result as string | undefined;
 
@@ -67,16 +77,22 @@ export function SummaryTab({
   const handleGenerateSummary = async () => {
     if (generatedSummary && !isEditing) {
       // Hide the current summary (clear from context)
-      clearGeneration(topicId, 'summary');
-      setSummaryText('');
+      clearGeneration(topicId, "summary");
+      setSummaryText("");
       return;
     }
     const basePrompt = generateSummaryPrompt(topicTitle, topicContent);
     const finalPrompt = customPrompt
       ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
       : basePrompt;
-    // Pass a callback to save – but we already save via useEffect
-    await startGeneration(topicId, 'summary', finalPrompt);
+    await startGeneration(topicId, "summary", finalPrompt);
+  };
+
+  const handleImprove = (instruction: string) => {
+    // Trigger generation with the improvement instruction
+    const basePrompt = generateSummaryPrompt(topicTitle, topicContent);
+    const finalPrompt = `${basePrompt}\n\nImprove the text with the following instruction: ${instruction}\n\nCurrent text:\n${summaryText}`;
+    startGeneration(topicId, "summary", finalPrompt);
   };
 
   const handleSave = () => {
@@ -93,15 +109,26 @@ export function SummaryTab({
 
   const handleDelete = () => {
     onDeleteSummary(topicId);
-    clearGeneration(topicId, 'summary');
-    setSummaryText('');
+    clearGeneration(topicId, "summary");
+    setSummaryText("");
   };
 
   const handleEdit = () => setIsEditing(true);
 
   const handleCancelEditing = () => {
-    setSummaryText(generatedSummary || '');
+    setSummaryText(generatedSummary || "");
     setIsEditing(false);
+  };
+
+  const handleUpdateFromDialog = (newText: string) => {
+    setSummaryText(newText);
+    onSaveSummary({
+      topicId,
+      topicTitle,
+      summaryText: newText,
+      customPrompt: customPrompt || undefined,
+      createdAt: existingSummary?.createdAt || Date.now(),
+    });
   };
 
   return (
@@ -126,16 +153,24 @@ export function SummaryTab({
         )}
         <span className="text-sm">
           {isGenerating
-            ? 'Generating...'
+            ? "Generating..."
             : generatedSummary
-            ? 'Hide Summary'
-            : 'Generate Teacher Explanation'}
+            ? "Hide Summary"
+            : "Generate Teacher Explanation"}
         </span>
       </Button>
 
       {generatedSummary && (
         <div className="relative p-4 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100">
-          <div className="absolute top-3 right-3">
+          <div className="absolute top-3 right-3 flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 rounded-full hover:bg-white/60"
+              onClick={() => setReadModeOpen(true)}
+            >
+              <Maximize2 className="w-4 h-4 text-slate-500" />
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-white/60">
@@ -184,6 +219,21 @@ export function SummaryTab({
           </p>
         </div>
       )}
+
+      {/* Read Mode Dialog */}
+      <ReadModeDialog
+        open={readModeOpen}
+        onOpenChange={setReadModeOpen}
+        summaryText={summaryText}
+        topicTitle={topicTitle}
+        onUpdateSummary={handleUpdateFromDialog}
+        onImprove={handleImprove}
+        isGenerating={isGenerating}
+        onDelete={() => {
+          setReadModeOpen(false);
+          handleDelete();
+        }}
+      />
     </div>
   );
 }
