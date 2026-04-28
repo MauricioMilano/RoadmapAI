@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Clock, Eye, Edit, Trash2, Save, Archive } from 'lucide-react';
+import { Clock, Eye, Edit, Trash2, Save, Archive, Maximize2 } from 'lucide-react';
+import { ReadModeDialog } from './ReadModeDialog';
 
 interface SavedSummary {
   topicId: string;
@@ -26,6 +27,7 @@ export function HistoryTab({
 }: HistoryTabProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
+  const [readModeSummary, setReadModeSummary] = useState<SavedSummary | null>(null);
 
   const handleStartEdit = (summary: SavedSummary) => {
     setEditingId(summary.topicId);
@@ -42,6 +44,19 @@ export function HistoryTab({
   const handleCancelEdit = () => {
     setEditingId(null);
     setEditText('');
+  };
+
+  const handleUpdateFromDialog = (newText: string) => {
+    if (!readModeSummary) return;
+    onEditSummary(readModeSummary.topicId, newText);
+    setReadModeSummary((prev) => prev ? { ...prev, summaryText: newText } : null);
+  };
+
+  const handleImprove = (instruction: string) => {
+    // For now, just update the text with a note — real improvement would need generation
+    if (!readModeSummary) return;
+    const improved = `[Improved: ${instruction}]\n\n${readModeSummary.summaryText}`;
+    handleUpdateFromDialog(improved);
   };
 
   if (savedSummaries.length === 0) {
@@ -107,10 +122,10 @@ export function HistoryTab({
                     variant="ghost"
                     size="icon"
                     className="h-7 w-7 text-slate-400 hover:text-indigo-600 rounded-lg"
-                    onClick={() => onLoadSummary(s)}
-                    title="Carregar este resumo"
+                    onClick={() => setReadModeSummary(s)}
+                    title="Abrir modo leitura"
                   >
-                    <Eye className="w-3.5 h-3.5" />
+                    <Maximize2 className="w-3.5 h-3.5" />
                   </Button>
                   <Button
                     variant="ghost"
@@ -139,6 +154,25 @@ export function HistoryTab({
           )}
         </div>
       ))}
+
+      {/* Read Mode Dialog */}
+      {readModeSummary && (
+        <ReadModeDialog
+          open={!!readModeSummary}
+          onOpenChange={(open) => {
+            if (!open) setReadModeSummary(null);
+          }}
+          summaryText={readModeSummary.summaryText}
+          topicTitle={readModeSummary.topicTitle}
+          onUpdateSummary={handleUpdateFromDialog}
+          onImprove={handleImprove}
+          isGenerating={false}
+          onDelete={() => {
+            onDeleteSummary(readModeSummary.topicId);
+            setReadModeSummary(null);
+          }}
+        />
+      )}
     </div>
   );
 }
