@@ -7,7 +7,7 @@ interface LessonItemProps {
   moduleId: string;
   roadmapId: string;
   onToggleTopic: (moduleId: string, lessonId: string, topicId: string) => void;
-  onStudyTopic: (topicId: string, topicTitle: string) => void;
+  onStudyTopic: (topicId: string, topicTitle: string, tab?: string) => void;
   onQuizTopic: (topicId: string, topicTitle: string) => void;
   onFlashcardsTopic: (topicId: string, topicTitle: string) => void;
 }
@@ -74,19 +74,19 @@ export function LessonItem({
                   <BookOpen className="w-3.5 h-3.5" />
                 </button>
                 <button
-                  onClick={() => onQuizTopic(topic.id, topic.title)}
-                  className="p-1 rounded-md hover:bg-amber-50 text-amber-500"
-                  title="Quiz"
-                >
-                  <Brain className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  onClick={() => onFlashcardsTopic(topic.id, topic.title)}
-                  className="p-1 rounded-md hover:bg-emerald-50 text-emerald-500"
-                  title="Flashcards"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                </button>
+                                  onClick={() => onStudyTopic(topic.id, topic.title, 'quiz')}
+                                  className="p-1 rounded-md hover:bg-amber-50 text-amber-500"
+                                  title="Quiz"
+                                >
+                                  <Brain className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  onClick={() => onStudyTopic(topic.id, topic.title, 'flashcards')}
+                                  className="p-1 rounded-md hover:bg-emerald-50 text-emerald-500"
+                                  title="Flashcards"
+                                >
+                                  <Sparkles className="w-3.5 h-3.5" />
+                                </button>
               </div>
             </div>
           ))}

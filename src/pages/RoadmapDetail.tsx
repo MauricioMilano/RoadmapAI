@@ -3,34 +3,40 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { TopBar } from '@/components/layout/TopBar';
 import { RoadmapTimeline } from '@/components/roadmap/RoadmapTimeline';
-import { TopicDetail } from '@/components/roadmap/TopicDetail';
+import { TopicDetailContent, TopicDetailSheet } from '@/components/roadmap/TopicDetail';
+import { TopicDetailSidebar } from '@/components/roadmap/TopicDetailSidebar';
 import { QuizCard } from '@/components/quiz/QuizCard';
 import { FlashcardDeck } from '@/components/flashcards/FlashcardDeck';
 import { useRoadmaps } from '@/contexts/RoadmapContext';
-import { useChat } from '@/contexts/ChatContext';
 import { useProgress } from '@/contexts/ProgressContext';
 import { useAI } from '@/hooks/useAI';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { generateQuizPrompt, generateFlashcardsPrompt } from '@/lib/prompts';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { ArrowLeft, MessageSquare, Brain, Sparkles, Loader2 } from 'lucide-react';
-import type { Topic, Quiz, Flashcard, QuizResult } from '@/types';
+import { Loader2 } from 'lucide-react';
+import type { Topic, Flashcard, QuizResult } from '@/types';
 
 export default function RoadmapDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { roadmaps, currentRoadmap, setCurrentRoadmap, toggleTopic, updateTopic } = useRoadmaps();
-  const { setContext } = useChat();
+  const { roadmaps, currentRoadmap, setCurrentRoadmap, toggleTopic } = useRoadmaps();
   const { addQuizResult } = useProgress();
-  const { sendMessage, isLoading: isAILoading } = useAI();
+  const { sendMessage } = useAI();
+  const isDesktop = useMediaQuery('(min-width: 768px)');
 
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [showTopicDetail, setShowTopicDetail] = useState(false);
+  const [activeTab, setActiveTab] = useState('summary');
+
+  // Quiz modal (expanded from tab)
   const [quizQuestions, setQuizQuestions] = useState<any[] | null>(null);
   const [quizTopicId, setQuizTopicId] = useState<string | null>(null);
+  const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false);
+
+  // Flashcards modal (expanded from tab)
   const [flashcards, setFlashcards] = useState<Flashcard[] | null>(null);
   const [flashcardTopicId, setFlashcardTopicId] = useState<string | null>(null);
-  const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false);
   const [isGeneratingFlashcards, setIsGeneratingFlashcards] = useState(false);
 
   const roadmap = currentRoadmap?.id === id ? currentRoadmap : roadmaps.find(r => r.id === id);
@@ -49,15 +55,22 @@ export default function RoadmapDetail() {
     [id, toggleTopic]
   );
 
-  const handleStudyTopic = useCallback((topicId: string, topicTitle: string) => {
-    const topic = findTopic(topicId);
-    if (topic) {
-      setSelectedTopic(topic);
-      setShowTopicDetail(true);
-    }
-  }, [roadmap]);
+  const handleStudyTopic = useCallback((topicId: string, _topicTitle: string, tab?: string) => {
+      const topic = findTopic(topicId);
+      if (topic) {
+        setSelectedTopic(topic);
+        setActiveTab(tab || 'summary');
+        setShowTopicDetail(true);
+      }
+    }, [roadmap]);
 
-  // Quiz handler com customPrompt
+  const handleCloseTopic = useCallback(() => {
+    setShowTopicDetail(false);
+    setSelectedTopic(null);
+    setActiveTab('summary');
+  }, []);
+
+  // Quiz handlers
   const handleQuizTopic = useCallback(async (topicId: string, topicTitle: string, customPrompt?: string) => {
     setIsGeneratingQuiz(true);
     const basePrompt = generateQuizPrompt(topicTitle);
@@ -84,7 +97,6 @@ export default function RoadmapDetail() {
     setIsGeneratingQuiz(false);
   }, [sendMessage]);
 
-  // Flashcards handler com customPrompt
   const handleFlashcardsTopic = useCallback(async (topicId: string, topicTitle: string, customPrompt?: string) => {
     setIsGeneratingFlashcards(true);
     const basePrompt = generateFlashcardsPrompt(topicTitle);
@@ -128,16 +140,9 @@ export default function RoadmapDetail() {
     setIsGeneratingFlashcards(false);
   }, [sendMessage]);
 
-  const handleAskQuestion = useCallback((topicId: string, topicTitle: string) => {
-    setContext({ topicId });
-    navigate('/chat');
-  }, [navigate, setContext]);
-
   const handleQuizComplete = useCallback(
     (result: QuizResult) => {
       addQuizResult(result);
-      setQuizQuestions(null);
-      setQuizTopicId(null);
     },
     [addQuizResult]
   );
@@ -192,64 +197,94 @@ export default function RoadmapDetail() {
   }
 
   const progress = getOverallProgress();
+  const sidebarOpen = isDesktop && showTopicDetail && selectedTopic !== null;
 
   return (
     <AppShell>
-      <TopBar
-        title={roadmap.title}
-        showBack
-      />
+      <TopBar title={roadmap.title} showBack />
 
-      {/* Progress Header */}
-      <div className="px-4 py-4">
-        <div className="bg-white rounded-xl border border-slate-200 p-4">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-sm font-medium text-slate-700">Overall Progress</h2>
-            <span className="text-lg font-bold text-indigo-600">{progress}%</span>
+      <div className="flex flex-1 overflow-hidden">
+        {/* Main content area — timeline */}
+        <div
+          className={`
+            flex flex-col overflow-y-auto transition-all duration-300 ease-in-out
+            ${sidebarOpen ? 'md:w-[60%]' : 'md:w-full'}
+          `}
+        >
+          {/* Progress Header */}
+          <div className="px-4 py-4 shrink-0">
+            <div className="bg-white rounded-xl border border-slate-200 p-4">
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="text-sm font-medium text-slate-700">Overall Progress</h2>
+                <span className="text-lg font-bold text-indigo-600">{progress}%</span>
+              </div>
+              <Progress value={progress} className="h-2" />
+              <p className="text-xs text-slate-400 mt-2">
+                {roadmap.modules.length} modules · {roadmap.modules.reduce((s, m) => s + m.lessons.length, 0)} lessons
+              </p>
+            </div>
           </div>
-          <Progress value={progress} className="h-2" />
-          <p className="text-xs text-slate-400 mt-2">
-            {roadmap.modules.length} modules · {roadmap.modules.reduce((s, m) => s + m.lessons.length, 0)} lessons
-          </p>
+
+          {/* Timeline */}
+          <RoadmapTimeline
+            roadmap={roadmap}
+            onToggleTopic={handleToggleTopic}
+            onStudyTopic={handleStudyTopic}
+            onQuizTopic={handleQuizTopic}
+            onFlashcardsTopic={handleFlashcardsTopic}
+          />
+
+          <div className="h-8 shrink-0" />
         </div>
+
+        {/* Desktop Sidebar */}
+        <TopicDetailSidebar
+          topicTitle={selectedTopic?.title || ''}
+          topicContent={selectedTopic?.content}
+          onClose={handleCloseTopic}
+          isOpen={sidebarOpen}
+        >
+          {selectedTopic && (
+            <TopicDetailContent
+              topic={selectedTopic}
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+              onQuizComplete={handleQuizComplete}
+              onQuizExpand={handleQuizTopic}
+              onFlashcardsExpand={handleFlashcardsTopic}
+            />
+          )}
+        </TopicDetailSidebar>
       </div>
 
-      {/* Timeline */}
-      <RoadmapTimeline
-        roadmap={roadmap}
-        onToggleTopic={handleToggleTopic}
-        onStudyTopic={handleStudyTopic}
-        onQuizTopic={handleQuizTopic}
-        onFlashcardsTopic={handleFlashcardsTopic}
-      />
-
-      <div className="h-8" />
-
-      {/* Topic Detail Sheet */}
-      <TopicDetail
+      {/* Mobile Bottom Sheet */}
+      <TopicDetailSheet
         topic={selectedTopic}
-        open={showTopicDetail}
-        onOpenChange={setShowTopicDetail}
-        onStartQuiz={(topicId, topicTitle, customPrompt) => {
-          setShowTopicDetail(false);
-          handleQuizTopic(topicId, topicTitle, customPrompt);
+        open={!isDesktop && showTopicDetail}
+        onOpenChange={(open) => {
+          setShowTopicDetail(open);
+          if (!open) {
+            setSelectedTopic(null);
+            setActiveTab('summary');
+          }
         }}
-        onStartFlashcards={(topicId, topicTitle, customPrompt) => {
-          setShowTopicDetail(false);
-          handleFlashcardsTopic(topicId, topicTitle, customPrompt);
-        }}
-        onAskQuestion={(topicId, topicTitle) => {
-          setShowTopicDetail(false);
-          handleAskQuestion(topicId, topicTitle);
-        }}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onQuizComplete={handleQuizComplete}
+        onQuizExpand={handleQuizTopic}
+        onFlashcardsExpand={handleFlashcardsTopic}
       />
 
-      {/* Quiz Modal */}
+      {/* Quiz Modal (expanded from tab) */}
       {quizQuestions && quizTopicId && (
         <QuizCard
           questions={quizQuestions}
           topicId={quizTopicId}
-          onComplete={handleQuizComplete}
+          onComplete={(result) => {
+            handleQuizComplete(result);
+            setQuizQuestions(null);
+            setQuizTopicId(null);
+          }}
           onClose={() => {
             setQuizQuestions(null);
             setQuizTopicId(null);
@@ -267,7 +302,7 @@ export default function RoadmapDetail() {
         </div>
       )}
 
-      {/* Flashcards Modal */}
+      {/* Flashcards Modal (expanded from tab) */}
       {flashcards && flashcardTopicId && (
         <FlashcardDeck
           flashcards={flashcards}

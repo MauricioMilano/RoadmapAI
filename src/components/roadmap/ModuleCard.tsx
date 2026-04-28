@@ -8,7 +8,7 @@ interface ModuleCardProps {
   module: Module;
   roadmapId: string;
   onToggleTopic: (moduleId: string, lessonId: string, topicId: string) => void;
-  onStudyTopic: (topicId: string, topicTitle: string) => void;
+  onStudyTopic: (topicId: string, topicTitle: string, tab?: string) => void;
   onQuizTopic: (topicId: string, topicTitle: string) => void;
   onFlashcardsTopic: (topicId: string, topicTitle: string) => void;
 }

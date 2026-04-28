@@ -1,0 +1,168 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { useAI } from '@/hooks/useAI';
+import { generateSummaryPrompt } from '@/lib/prompts';
+import { Loader2, Save, Edit, Trash2, FileText } from 'lucide-react';
+
+interface SavedSummary {
+  topicId: string;
+  topicTitle: string;
+  summaryText: string;
+  customPrompt?: string;
+  createdAt: number;
+}
+
+interface SummaryTabProps {
+  topicId: string;
+  topicTitle: string;
+  topicContent?: string;
+  savedSummaries: SavedSummary[];
+  onSaveSummary: (summary: SavedSummary) => void;
+  onDeleteSummary: (topicId: string) => void;
+}
+
+export function SummaryTab({
+  topicId,
+  topicTitle,
+  topicContent,
+  savedSummaries,
+  onSaveSummary,
+  onDeleteSummary,
+}: SummaryTabProps) {
+  const { sendMessage } = useAI();
+  const [customPrompt, setCustomPrompt] = useState('');
+  const [generatedSummary, setGeneratedSummary] = useState<string | null>(null);
+  const [summaryText, setSummaryText] = useState('');
+  const [isEditing, setIsEditing] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const existingSummary = savedSummaries.find((s) => s.topicId === topicId);
+
+  const handleGenerateSummary = async () => {
+    if (generatedSummary && !isEditing) {
+      setGeneratedSummary(null);
+      return;
+    }
+
+    setIsGenerating(true);
+    const basePrompt = generateSummaryPrompt(topicTitle, topicContent);
+    const finalPrompt = customPrompt
+      ? `${basePrompt}\n\nInstruções adicionais do usuário: ${customPrompt}`
+      : basePrompt;
+    const content = await sendMessage([{ role: 'user', content: finalPrompt }]);
+    if (content) {
+      setGeneratedSummary(content);
+      setSummaryText(content);
+      setIsEditing(false);
+    }
+    setIsGenerating(false);
+  };
+
+  const handleSave = () => {
+    const newSummary: SavedSummary = {
+      topicId,
+      topicTitle,
+      summaryText,
+      customPrompt: customPrompt || undefined,
+      createdAt: existingSummary?.createdAt || Date.now(),
+    };
+    onSaveSummary(newSummary);
+    setIsEditing(false);
+  };
+
+  const handleDelete = () => {
+    onDeleteSummary(topicId);
+    setGeneratedSummary(null);
+    setSummaryText('');
+  };
+
+  const handleEdit = () => setIsEditing(true);
+
+  const handleCancelEditing = () => {
+    setSummaryText(generatedSummary || '');
+    setIsEditing(false);
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* Custom prompt */}
+      <Textarea
+        placeholder="Prompt personalizado para refinar o resumo (opcional)"
+        value={customPrompt}
+        onChange={(e) => setCustomPrompt(e.target.value)}
+        className="min-h-[52px] text-xs resize-none rounded-xl border-slate-200 focus:border-indigo-300"
+      />
+
+      {/* Generate button */}
+      <Button
+        variant="outline"
+        className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700"
+        onClick={handleGenerateSummary}
+        disabled={isGenerating}
+      >
+        {isGenerating ? (
+          <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
+        ) : (
+          <FileText className="w-4 h-4 text-indigo-500" />
+        )}
+        <span className="text-sm">
+          {isGenerating
+            ? 'Gerando...'
+            : generatedSummary
+            ? 'Esconder Resumo'
+            : 'Gerar Explicação do Professor'}
+        </span>
+      </Button>
+
+      {/* Generated summary */}
+      {generatedSummary && (
+        <div className="space-y-3">
+          <div className="p-4 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100">
+            <Textarea
+              readOnly={!isEditing}
+              value={summaryText}
+              onChange={(e) => setSummaryText(e.target.value)}
+              className={`min-h-[160px] text-sm leading-relaxed bg-white/80 resize-none rounded-lg ${
+                isEditing ? 'border-indigo-300' : 'border-transparent'
+              }`}
+            />
+          </div>
+          <div className="flex gap-2">
+            {isEditing ? (
+              <>
+                <Button onClick={handleSave} className="flex-1 gap-1.5 rounded-xl" size="sm">
+                  <Save className="w-3.5 h-3.5" />
+                  Salvar
+                </Button>
+                <Button variant="outline" onClick={handleCancelEditing} size="sm" className="rounded-xl">
+                  Cancelar
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button variant="outline" onClick={handleEdit} className="flex-1 gap-1.5 rounded-xl" size="sm">
+                  <Edit className="w-3.5 h-3.5" />
+                  Editar
+                </Button>
+                <Button variant="destructive" onClick={handleDelete} size="sm" className="rounded-xl">
+                  <Trash2 className="w-3.5 h-3.5" />
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Existing saved summary indicator */}
+      {existingSummary && !generatedSummary && (
+        <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+          <p className="text-xs text-slate-500 flex items-center gap-1.5">
+            <FileText className="w-3 h-3" />
+            Você tem um resumo salvo para este tópico. Gere um novo ou carregue da aba Histórico.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
