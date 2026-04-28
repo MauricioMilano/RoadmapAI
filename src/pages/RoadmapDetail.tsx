@@ -211,8 +211,18 @@ export default function RoadmapDetail() {
             ${sidebarOpen ? 'md:w-[60%]' : 'md:w-full'}
           `}
         >
-          {/* Progress Header */}
-          <div className="px-4 py-4 shrink-0">
+          {/* Course Description + Progress Header */}
+          <div className="px-4 py-4 shrink-0 space-y-3">
+            {/* Description */}
+            {roadmap.description && (
+              <div className="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100 p-4">
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  {roadmap.description}
+                </p>
+              </div>
+            )}
+
+            {/* Progress */}
             <div className="bg-white rounded-xl border border-slate-200 p-4">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="text-sm font-medium text-slate-700">Overall Progress</h2>
