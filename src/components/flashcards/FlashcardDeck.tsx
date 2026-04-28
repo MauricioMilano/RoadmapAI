@@ -1,0 +1,104 @@
+import { useState, useCallback } from 'react';
+import { Flashcard } from './Flashcard';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { X, ChevronLeft, ChevronRight, RotateCcw, Sparkles } from 'lucide-react';
+import type { Flashcard as FlashcardType } from '@/types';
+
+interface FlashcardDeckProps {
+  flashcards: FlashcardType[];
+  onClose: () => void;
+  onUpdateFlashcard: (flashcardId: string, confidence: 1 | 2 | 3 | 4 | 5) => void;
+}
+
+export function FlashcardDeck({ flashcards, onClose, onUpdateFlashcard }: FlashcardDeckProps) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [completed, setCompleted] = useState<string[]>([]);
+
+  const currentCard = flashcards[currentIndex];
+  const progress = ((currentIndex + 1) / flashcards.length) * 100;
+
+  const handleRate = useCallback(
+    (confidence: 1 | 2 | 3 | 4 | 5) => {
+      onUpdateFlashcard(currentCard.id, confidence);
+      setCompleted(prev => [...prev, currentCard.id]);
+
+      if (currentIndex < flashcards.length - 1) {
+        setTimeout(() => setCurrentIndex(prev => prev + 1), 300);
+      }
+    },
+    [currentCard, currentIndex, flashcards.length, onUpdateFlashcard]
+  );
+
+  const handleRestart = () => {
+    setCurrentIndex(0);
+    setCompleted([]);
+  };
+
+  const isComplete = completed.length === flashcards.length;
+
+  if (flashcards.length === 0) {
+    return (
+      <div className="fixed inset-0 z-50 bg-white flex flex-col">
+        <div className="flex items-center justify-center flex-1 px-6">
+          <div className="text-center">
+            <Sparkles className="w-8 h-8 text-slate-300 mx-auto mb-3" />
+            <p className="text-sm text-slate-500">No flashcards yet</p>
+            <Button onClick={onClose} variant="outline" className="mt-4 rounded-xl">
+              Close
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (isComplete) {
+    return (
+      <div className="fixed inset-0 z-50 bg-white flex flex-col">
+        <div className="flex items-center justify-center flex-1 px-6">
+          <div className="text-center max-w-sm">
+            <div className="p-4 rounded-full bg-emerald-50 w-fit mx-auto mb-4">
+              <Sparkles className="w-8 h-8 text-emerald-600" />
+            </div>
+            <h2 className="text-xl font-bold text-slate-900 mb-2">Deck Complete!</h2>
+            <p className="text-sm text-slate-500 mb-6">
+              You reviewed all {flashcards.length} flashcards
+            </p>
+            <div className="flex gap-3 justify-center">
+              <Button onClick={handleRestart} variant="outline" className="rounded-xl">
+                <RotateCcw className="w-4 h-4 mr-2" />
+                Review Again
+              </Button>
+              <Button onClick={onClose} className="rounded-xl">
+                Close
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 bg-white flex flex-col">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+        <button onClick={onClose} className="p-1 rounded-lg hover:bg-slate-100">
+          <X className="w-5 h-5 text-slate-500" />
+        </button>
+        <span className="text-sm font-medium text-slate-500">
+          {currentIndex + 1} of {flashcards.length}
+        </span>
+        <div className="w-7" />
+      </div>
+
+      <div className="px-4 pt-2">
+        <Progress value={progress} className="h-1" />
+      </div>
+
+      <div className="flex-1 flex items-center justify-center px-4">
+        <Flashcard flashcard={currentCard} onRate={handleRate} />
+      </div>
+    </div>
+  );
+}
