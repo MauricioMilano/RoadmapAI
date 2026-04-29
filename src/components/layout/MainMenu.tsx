@@ -33,10 +33,10 @@ export function MainMenu({ open, onOpenChange }: MainMenuProps) {
                 to={item.path}
                 onClick={() => onOpenChange(false)}
                 className={`flex items-center gap-3 px-6 py-3 text-sm font-medium rounded-lg mx-2 transition-colors ${
-                  isActive
-                    ? 'text-indigo-600 bg-primary/10'
-                                        : 'text-muted-foreground hover:bg-accent'
-                }`}
+                                  isActive
+                                    ? 'text-primary bg-primary/10'
+                                    : 'text-muted-foreground hover:bg-accent'
+                                }`}
               >
                 <Icon className="w-4 h-4" />
                 {item.label}

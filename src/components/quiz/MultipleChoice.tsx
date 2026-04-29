@@ -14,16 +14,16 @@ export function MultipleChoice({ question, onAnswer, showResult, selectedAnswer 
   const getOptionStyle = (option: string) => {
       if (!showResult) {
         return selectedAnswer === option
-          ? 'border-indigo-300 bg-indigo-950/30 text-indigo-300'
+          ? 'border-quiz-option-selected bg-quiz-option-selected text-primary'
           : 'border hover:border-foreground/30 hover:bg-accent';
       }
   
       if (option === question.correctAnswer) {
-        return 'border-emerald-300 bg-emerald-950/30 text-emerald-300';
+        return 'border-quiz-correct bg-quiz-correct/30 text-quiz-correct';
       }
   
       if (selectedAnswer === option && option !== question.correctAnswer) {
-        return 'border-red-300 bg-red-950/30 text-red-300';
+        return 'border-quiz-incorrect bg-quiz-incorrect/30 text-quiz-incorrect';
       }
   
       return 'border opacity-60';
@@ -41,10 +41,10 @@ export function MultipleChoice({ question, onAnswer, showResult, selectedAnswer 
         >
           <span className="flex-1">{option}</span>
           {showResult && option === question.correctAnswer && (
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-quiz-correct shrink-0" />
           )}
           {showResult && selectedAnswer === option && option !== question.correctAnswer && (
-            <XCircle className="w-4 h-4 text-red-500 shrink-0" />
+            <XCircle className="w-4 h-4 text-quiz-incorrect shrink-0" />
           )}
         </button>
       ))}

@@ -47,13 +47,13 @@ export function MasterPassword({ mode, onSubmit, isLoading, error }: MasterPassw
     <Card>
       <CardHeader>
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-indigo-50">
-            {mode === 'unlock' ? (
-              <Lock className="w-5 h-5 text-indigo-600" />
-            ) : (
-              <KeyRound className="w-5 h-5 text-indigo-600" />
-            )}
-          </div>
+          <div className="p-2 rounded-lg bg-primary/10">
+                      {mode === 'unlock' ? (
+                        <Lock className="w-5 h-5 text-primary" />
+                      ) : (
+                        <KeyRound className="w-5 h-5 text-primary" />
+                      )}
+                    </div>
           <div>
             <CardTitle className="text-lg">
               {mode === 'create' ? 'Create Master Password' :
@@ -69,9 +69,9 @@ export function MasterPassword({ mode, onSubmit, isLoading, error }: MasterPassw
       </CardHeader>
       <CardContent>
         {mode === 'create' && (
-          <Alert className="mb-4 bg-amber-950/30 border-amber-800/50">
-                      <ShieldAlert className="w-4 h-4 text-amber-400" />
-                      <AlertDescription className="text-amber-200 text-sm">
+          <Alert className="mb-4 bg-warning/10 border-warning/30">
+                                <ShieldAlert className="w-4 h-4 text-warning" />
+                                <AlertDescription className="text-warning/80 text-sm">
               This password cannot be recovered if lost. Your API credentials will be encrypted with it.
             </AlertDescription>
           </Alert>

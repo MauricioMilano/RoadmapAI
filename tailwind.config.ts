@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
@@ -62,6 +63,19 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Semantic colors
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -92,5 +106,121 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
-} satisfies Config;
+  plugins: [
+    require("tailwindcss-animate"),
+    plugin(function({ addUtilities }) {
+      addUtilities({
+        // Hero gradient
+        '.bg-hero': {
+          'background': 'linear-gradient(to bottom right, hsl(var(--hero-gradient-start)), hsl(var(--hero-gradient-end)))',
+        },
+        // Chat bubbles
+        '.bg-chat-user': {
+          'background-color': 'hsl(var(--chat-user-bubble))',
+        },
+        '.text-chat-user': {
+          'color': 'hsl(var(--chat-user-bubble-foreground))',
+        },
+        '.bg-chat-assistant': {
+          'background-color': 'hsl(var(--chat-assistant-bubble))',
+        },
+        '.text-chat-assistant': {
+          'color': 'hsl(var(--chat-assistant-bubble-foreground))',
+        },
+        // Quiz colors
+        '.bg-quiz-correct': {
+          'background-color': 'hsl(var(--quiz-correct))',
+        },
+        '.text-quiz-correct': {
+          'color': 'hsl(var(--quiz-correct))',
+        },
+        '.border-quiz-correct': {
+          'border-color': 'hsl(var(--quiz-correct))',
+        },
+        '.bg-quiz-incorrect': {
+          'background-color': 'hsl(var(--quiz-incorrect))',
+        },
+        '.text-quiz-incorrect': {
+          'color': 'hsl(var(--quiz-incorrect))',
+        },
+        '.border-quiz-incorrect': {
+          'border-color': 'hsl(var(--quiz-incorrect))',
+        },
+        '.bg-quiz-option-selected': {
+          'background-color': 'hsl(var(--quiz-option-selected) / 0.3)',
+        },
+        '.border-quiz-option-selected': {
+          'border-color': 'hsl(var(--quiz-option-selected))',
+        },
+        // Flashcard colors
+        '.bg-flashcard-front': {
+          'background-color': 'hsl(var(--flashcard-front))',
+        },
+        '.bg-flashcard-back': {
+          'background-color': 'hsl(var(--flashcard-back) / 0.1)',
+        },
+        '.border-flashcard-back': {
+          'border-color': 'hsl(var(--flashcard-back-border) / 0.2)',
+        },
+        // Status colors
+        '.text-status-success': {
+          'color': 'hsl(var(--status-success))',
+        },
+        '.bg-status-success': {
+          'background-color': 'hsl(var(--status-success) / 0.3)',
+        },
+        '.text-status-warning': {
+          'color': 'hsl(var(--status-warning))',
+        },
+        '.bg-status-warning': {
+          'background-color': 'hsl(var(--status-warning) / 0.3)',
+        },
+        '.text-status-locked': {
+          'color': 'hsl(var(--status-locked))',
+        },
+        '.bg-status-locked': {
+          'background-color': 'hsl(var(--status-locked) / 0.3)',
+        },
+        '.text-status-encrypted': {
+          'color': 'hsl(var(--status-encrypted))',
+        },
+        '.bg-status-encrypted': {
+                  'background-color': 'hsl(var(--status-encrypted) / 0.3)',
+                },
+                // Summary gradient
+                '.bg-summary': {
+                  'background': 'linear-gradient(to bottom right, hsl(var(--summary-gradient-from)), hsl(var(--summary-gradient-to)))',
+                },
+                '.from-summary': {
+                  '--gradient-from': 'hsl(var(--summary-gradient-from))',
+                },
+                '.to-summary': {
+                  '--gradient-to': 'hsl(var(--summary-gradient-to))',
+                },
+                '.border-summary': {
+                  'border-color': 'hsl(var(--summary-border) / 0.5)',
+                },
+                // Icon colors
+                                '.text-icon-primary': {
+                                  'color': 'hsl(var(--icon-primary))',
+                                },
+                                '.text-icon-secondary': {
+                                  'color': 'hsl(var(--icon-secondary))',
+                                },
+                                '.text-icon-muted': {
+                                  'color': 'hsl(var(--icon-muted))',
+                                },
+                                // Feedback colors
+                                '.bg-feedback': {
+                                  'background-color': 'hsl(var(--feedback-background) / 0.2)',
+                                },
+                                '.text-feedback': {
+                                  'color': 'hsl(var(--feedback-text))',
+                                },
+                                '.text-feedback-label': {
+                                  'color': 'hsl(var(--feedback-label))',
+                                },
+                              });
+                            }),
+                          ],
+                        } satisfies Config;

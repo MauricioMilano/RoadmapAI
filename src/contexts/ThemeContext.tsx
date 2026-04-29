@@ -1,13 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 interface ThemeContextType {
   theme: Theme;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 function getInitialTheme(): Theme {
   // Check localStorage first
@@ -45,11 +46,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
-  };
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+    };
+  
+    const setThemeDirectly = (newTheme: Theme) => {
+      setTheme(newTheme);
+    };
+  
+    return (
+      <ThemeContext.Provider value={{ theme, toggleTheme, setTheme: setThemeDirectly }}>
       {children}
     </ThemeContext.Provider>
   );

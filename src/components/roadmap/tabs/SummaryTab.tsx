@@ -136,23 +136,23 @@ export function SummaryTab({
   return (
     <div className="space-y-4">
       <Textarea
-        placeholder="Custom prompt to refine the summary (optional)"
-        value={customPrompt}
-        onChange={(e) => setCustomPrompt(e.target.value)}
-        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-indigo-300"
-      />
-
-      <Button
-        variant="outline"
-        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-indigo-300 hover:bg-indigo-950/30 text-foreground/80"
-        onClick={handleGenerateSummary}
-        disabled={isGenerating}
-      >
-        {isGenerating ? (
-          <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
-        ) : (
-          <FileText className="w-4 h-4 text-indigo-500" />
-        )}
+              placeholder="Custom prompt to refine the summary (optional)"
+              value={customPrompt}
+              onChange={(e) => setCustomPrompt(e.target.value)}
+              className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-primary"
+            />
+      
+            <Button
+              variant="outline"
+              className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-primary hover:bg-primary/10 text-foreground/80"
+              onClick={handleGenerateSummary}
+              disabled={isGenerating}
+            >
+              {isGenerating ? (
+                <Loader2 className="w-4 h-4 animate-spin text-primary" />
+              ) : (
+                <FileText className="w-4 h-4 text-primary" />
+              )}
         <span className="text-sm">
           {isGenerating
             ? "Generating..."
@@ -163,12 +163,12 @@ export function SummaryTab({
       </Button>
 
       {generatedSummary && (
-        <div className="relative p-4 bg-gradient-to-br from-indigo-950/40 to-blue-950/40 rounded-xl border border-indigo-900/50">
+        <div className="relative p-4 bg-gradient-to-br from-summary to-summary rounded-xl border-summary">
           <div className="absolute top-3 right-3 flex items-center gap-1">
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 rounded-full hover:bg-white/60"
+              className="h-8 w-8 rounded-full hover:bg-accent"
               onClick={() => setReadModeOpen(true)}
             >
               <Maximize2 className="w-4 h-4 text-muted-foreground" />
@@ -176,20 +176,20 @@ export function SummaryTab({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-white/60">
-                  <MoreHorizontal className="w-4 h-4 text-slate-500" />
+                  <MoreHorizontal className="w-4 h-4 text-icon-muted" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="rounded-lg border">
                 {isEditing ? (
                   <DropdownMenuItem onClick={handleSave} className="gap-2 cursor-pointer">
-                    <Save className="w-3.5 h-3.5 text-emerald-600" />
-                    Save
-                  </DropdownMenuItem>
+                                      <Save className="w-3.5 h-3.5 text-icon-secondary" />
+                                      Save
+                                    </DropdownMenuItem>
                 ) : (
                   <DropdownMenuItem onClick={handleEdit} className="gap-2 cursor-pointer">
-                    <Edit className="w-3.5 h-3.5 text-indigo-600" />
-                    Edit
-                  </DropdownMenuItem>
+                                      <Edit className="w-3.5 h-3.5 text-icon-primary" />
+                                      Edit
+                                    </DropdownMenuItem>
                 )}
                 <DropdownMenuItem onClick={handleDelete} className="gap-2 cursor-pointer text-red-600">
                   <Trash2 className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export function SummaryTab({
             <Textarea
               value={summaryText}
               onChange={(e) => setSummaryText(e.target.value)}
-              className="min-h-[160px] text-sm leading-relaxed bg-white/80 resize-none rounded-lg border-indigo-300"
+              className="min-h-[160px] text-sm leading-relaxed bg-card/80 resize-none rounded-lg border"
             />
           ) : (
             <div className="prose prose-sm prose-indigo max-w-none text-foreground/80 pr-10">

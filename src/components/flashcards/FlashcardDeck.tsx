@@ -63,8 +63,8 @@ export function FlashcardDeck({ flashcards, onClose, onUpdateFlashcard }: Flashc
       <div className="fixed inset-0 z-50 bg-background flex flex-col">
               <div className="flex items-center justify-center flex-1 px-6">
                 <div className="text-center max-w-sm">
-                  <div className="p-4 rounded-full bg-emerald-950/30 w-fit mx-auto mb-4">
-                    <Sparkles className="w-8 h-8 text-emerald-500" />
+                  <div className="p-4 rounded-full bg-status-success w-fit mx-auto mb-4">
+                                      <Sparkles className="w-8 h-8 text-status-success" />
                   </div>
                   <h2 className="text-xl font-bold text-foreground mb-2">Deck Complete!</h2>
                   <p className="text-sm text-muted-foreground mb-6">

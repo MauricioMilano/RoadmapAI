@@ -81,11 +81,11 @@ export function QuizCard({ questions, topicId, onComplete, onClose }: QuizCardPr
       <div className="fixed inset-0 z-50 bg-background flex flex-col">
               <div className="flex items-center justify-center flex-1 px-6">
                 <div className="text-center max-w-sm">
-                  <div className="p-4 rounded-full bg-primary/10 w-fit mx-auto mb-4">
-                    <Trophy className="w-8 h-8 text-indigo-600" />
-                  </div>
-                  <h2 className="text-xl font-bold text-foreground mb-2">Quiz Complete!</h2>
-                  <p className="text-4xl font-bold text-indigo-600 mb-2">
+                  <div className="p-4 rounded-full bg-primary/20 w-fit mx-auto mb-4">
+                                                        <Trophy className="w-8 h-8 text-primary" />
+                                                      </div>
+                                    <h2 className="text-xl font-bold text-foreground mb-2">Quiz Complete!</h2>
+                                    <p className="text-4xl font-bold text-primary mb-2">
                     {correctCount}/{questions.length}
                   </p>
                   <p className="text-sm text-muted-foreground mb-6">

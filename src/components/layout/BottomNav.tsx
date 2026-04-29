@@ -24,11 +24,11 @@ export function BottomNav() {
               onClick={() => navigate(item.path)}
               className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl transition-all duration-200 min-w-[64px] ${
                 isActive
-                  ? 'text-indigo-600'
+                  ? 'text-primary'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? 'fill-indigo-100' : ''}`} />
+              <Icon className={`w-5 h-5 ${isActive ? 'fill-primary/20' : ''}`} />
               <span className={`text-[10px] font-medium leading-tight ${
                 isActive ? 'font-semibold' : ''
               }`}>
