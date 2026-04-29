@@ -106,7 +106,27 @@ export function ReadModeDialog({
             />
           ) : (
             <div className="prose prose-sm prose-indigo max-w-none text-slate-700">
-              <ReactMarkdown>{localText}</ReactMarkdown>
+              <ReactMarkdown
+                components={{
+                  code({ node, className, children, ...rest }) {
+                    const inline = (rest as any).inline;
+                    const match = /language-(\w+)/.exec(className || '');
+                    return !inline && match ? (
+                      <pre className="bg-slate-900 text-slate-100 rounded-lg p-4 overflow-x-auto text-sm">
+                        <code className={className} {...rest}>
+                          {children}
+                        </code>
+                      </pre>
+                    ) : (
+                      <code className="bg-slate-200 px-1.5 py-0.5 rounded text-sm" {...rest}>
+                        {children}
+                      </code>
+                    );
+                  },
+                }}
+              >
+                {localText}
+              </ReactMarkdown>
             </div>
           )}
         </div>
