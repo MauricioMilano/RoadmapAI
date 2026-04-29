@@ -21,7 +21,7 @@ export function RoadmapTimeline({
       {roadmap.modules.map((mod, index) => (
         <div key={mod.id} className="relative">
           {index < roadmap.modules.length - 1 && (
-            <div className="absolute left-[23px] top-12 bottom-0 w-0.5 bg-slate-200" />
+            <div className="absolute left-[23px] top-12 bottom-0 w-0.5 bg-border" />
           )}
           <ModuleCard
             module={mod}

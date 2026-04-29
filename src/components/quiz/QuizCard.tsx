@@ -78,17 +78,17 @@ export function QuizCard({ questions, topicId, onComplete, onClose }: QuizCardPr
       ).length;
 
     return (
-      <div className="fixed inset-0 z-50 bg-white flex flex-col">
-        <div className="flex items-center justify-center flex-1 px-6">
-          <div className="text-center max-w-sm">
-            <div className="p-4 rounded-full bg-indigo-50 w-fit mx-auto mb-4">
-              <Trophy className="w-8 h-8 text-indigo-600" />
-            </div>
-            <h2 className="text-xl font-bold text-slate-900 mb-2">Quiz Complete!</h2>
-            <p className="text-4xl font-bold text-indigo-600 mb-2">
-              {correctCount}/{questions.length}
-            </p>
-            <p className="text-sm text-slate-500 mb-6">
+      <div className="fixed inset-0 z-50 bg-background flex flex-col">
+              <div className="flex items-center justify-center flex-1 px-6">
+                <div className="text-center max-w-sm">
+                  <div className="p-4 rounded-full bg-primary/10 w-fit mx-auto mb-4">
+                    <Trophy className="w-8 h-8 text-indigo-600" />
+                  </div>
+                  <h2 className="text-xl font-bold text-foreground mb-2">Quiz Complete!</h2>
+                  <p className="text-4xl font-bold text-indigo-600 mb-2">
+                    {correctCount}/{questions.length}
+                  </p>
+                  <p className="text-sm text-muted-foreground mb-6">
               {correctCount === questions.length
                 ? 'Perfect score! Excellent work!'
                 : correctCount >= questions.length / 2
@@ -105,16 +105,16 @@ export function QuizCard({ questions, topicId, onComplete, onClose }: QuizCardPr
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-white flex flex-col">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
-        <button onClick={onClose} className="p-1 rounded-lg hover:bg-slate-100">
-          <X className="w-5 h-5 text-slate-500" />
-        </button>
-        <span className="text-sm font-medium text-slate-500">
-          {currentIndex + 1} of {questions.length}
-        </span>
-        <div className="w-7" />
-      </div>
+    <div className="fixed inset-0 z-50 bg-background flex flex-col">
+          <div className="flex items-center justify-between px-4 py-3 border-b">
+            <button onClick={onClose} className="p-1 rounded-lg hover:bg-accent">
+              <X className="w-5 h-5 text-muted-foreground" />
+            </button>
+            <span className="text-sm font-medium text-muted-foreground">
+              {currentIndex + 1} of {questions.length}
+            </span>
+            <div className="w-7" />
+          </div>
 
       <div className="px-4 pt-2">
         <Progress value={progress} className="h-1" />
@@ -138,7 +138,7 @@ export function QuizCard({ questions, topicId, onComplete, onClose }: QuizCardPr
         )}
       </div>
 
-      <div className="px-4 py-3 border-t border-slate-100">
+      <div className="px-4 py-3 border-t">
         <Button
           onClick={handleNext}
           className="w-full rounded-xl"

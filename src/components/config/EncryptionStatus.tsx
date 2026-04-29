@@ -8,7 +8,7 @@ interface EncryptionStatusProps {
 export function EncryptionStatus({ hasPassword, isAuthenticated }: EncryptionStatusProps) {
   if (!hasPassword) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-muted-foreground text-xs font-medium">
         <Shield className="w-3.5 h-3.5" />
         No encryption
       </div>
@@ -17,7 +17,7 @@ export function EncryptionStatus({ hasPassword, isAuthenticated }: EncryptionSta
 
   if (!isAuthenticated) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 text-xs font-medium">
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/30 text-amber-400 text-xs font-medium">
         <ShieldAlert className="w-3.5 h-3.5" />
         Locked
       </div>
@@ -25,7 +25,7 @@ export function EncryptionStatus({ hasPassword, isAuthenticated }: EncryptionSta
   }
 
   return (
-    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/30 text-emerald-400 text-xs font-medium">
       <ShieldCheck className="w-3.5 h-3.5" />
       Encrypted
     </div>

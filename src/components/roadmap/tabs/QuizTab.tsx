@@ -108,14 +108,14 @@ export function QuizTab({
 
     return (
       <div className="flex flex-col items-center justify-center py-8 px-4">
-        <div className="p-4 rounded-full bg-indigo-50 w-fit mb-4">
-          <Brain className="w-8 h-8 text-indigo-600" />
-        </div>
-        <h3 className="text-lg font-bold text-slate-900 mb-1">Quiz Complete!</h3>
-        <p className="text-3xl font-bold text-indigo-600 mb-1">
-          {correctCount}/{questions.length}
-        </p>
-        <p className="text-xs text-slate-500 mb-5">
+        <div className="p-4 rounded-full bg-primary/10 w-fit mb-4">
+                  <Brain className="w-8 h-8 text-indigo-600" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-1">Quiz Complete!</h3>
+                <p className="text-3xl font-bold text-indigo-600 mb-1">
+                  {correctCount}/{questions.length}
+                </p>
+                <p className="text-xs text-muted-foreground mb-5">
           {correctCount === questions.length
             ? 'Perfect score! Excellent work!'
             : correctCount >= questions.length / 2
@@ -138,12 +138,12 @@ export function QuizTab({
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-slate-500">
+          <span className="text-xs font-medium text-muted-foreground">
             {currentIndex + 1} of {questions.length}
           </span>
           {onExpand && (
             <Button variant="ghost" size="icon" className="h-7 w-7 rounded-lg" onClick={onExpand}>
-              <Maximize2 className="w-3.5 h-3.5 text-slate-400" />
+              <Maximize2 className="w-3.5 h-3.5 text-muted-foreground" />
             </Button>
           )}
         </div>
@@ -185,12 +185,12 @@ export function QuizTab({
         placeholder="Custom prompt for quiz (optional)"
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
-        className="min-h-[52px] text-xs resize-none rounded-xl border-slate-200 focus:border-amber-300"
+        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-amber-300"
       />
 
       <Button
         variant="outline"
-        className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-amber-300 hover:bg-amber-50/50 text-slate-700"
+        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-amber-300 hover:bg-amber-950/30 text-foreground/80"
         onClick={async () => {
           const basePrompt = generateQuizPrompt(topicTitle, topicContent, courseDescription);
           const finalPrompt = customPrompt

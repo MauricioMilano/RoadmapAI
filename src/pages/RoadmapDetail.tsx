@@ -187,7 +187,7 @@ export default function RoadmapDetail() {
       <AppShell>
         <TopBar title="Roadmap" showBack />
         <div className="text-center py-16 px-4">
-          <p className="text-slate-500">Roadmap not found</p>
+          <p className="text-muted-foreground">Roadmap not found</p>
           <Button onClick={() => navigate('/roadmaps')} variant="outline" className="mt-4 rounded-xl">
             Back to Roadmaps
           </Button>
@@ -215,21 +215,21 @@ export default function RoadmapDetail() {
           <div className="px-4 py-4 shrink-0 space-y-3">
             {/* Description */}
             {roadmap.description && (
-              <div className="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100 p-4">
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  {roadmap.description}
-                </p>
-              </div>
+              <div className="bg-gradient-to-br from-indigo-950/40 to-blue-950/40 rounded-xl border border-indigo-900/50 p-4">
+                              <p className="text-sm text-foreground/80 leading-relaxed">
+                                {roadmap.description}
+                              </p>
+                            </div>
             )}
 
             {/* Progress */}
-            <div className="bg-white rounded-xl border border-slate-200 p-4">
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="text-sm font-medium text-slate-700">Overall Progress</h2>
-                <span className="text-lg font-bold text-indigo-600">{progress}%</span>
-              </div>
-              <Progress value={progress} className="h-2" />
-              <p className="text-xs text-slate-400 mt-2">
+            <div className="bg-card rounded-xl border p-4">
+                          <div className="flex items-center justify-between mb-2">
+                            <h2 className="text-sm font-medium text-foreground/80">Overall Progress</h2>
+                            <span className="text-lg font-bold text-indigo-600">{progress}%</span>
+                          </div>
+                          <Progress value={progress} className="h-2" />
+                          <p className="text-xs text-muted-foreground mt-2">
                 {roadmap.modules.length} modules · {roadmap.modules.reduce((s, m) => s + m.lessons.length, 0)} lessons
               </p>
             </div>
@@ -306,12 +306,12 @@ export default function RoadmapDetail() {
 
       {/* Loading Quiz */}
       {isGeneratingQuiz && (
-        <div className="fixed inset-0 z-50 bg-white/80 flex items-center justify-center">
-          <div className="text-center">
-            <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mx-auto mb-3" />
-            <p className="text-sm text-slate-600">Generating quiz...</p>
-          </div>
-        </div>
+        <div className="fixed inset-0 z-50 bg-background/80 flex items-center justify-center">
+                  <div className="text-center">
+                    <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mx-auto mb-3" />
+                    <p className="text-sm text-muted-foreground">Generating quiz...</p>
+                  </div>
+                </div>
       )}
 
       {/* Flashcards Modal (expanded from tab) */}
@@ -328,12 +328,12 @@ export default function RoadmapDetail() {
 
       {/* Loading Flashcards */}
       {isGeneratingFlashcards && (
-        <div className="fixed inset-0 z-50 bg-white/80 flex items-center justify-center">
-          <div className="text-center">
-            <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mx-auto mb-3" />
-            <p className="text-sm text-slate-600">Generating flashcards...</p>
-          </div>
-        </div>
+        <div className="fixed inset-0 z-50 bg-background/80 flex items-center justify-center">
+                  <div className="text-center">
+                    <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mx-auto mb-3" />
+                    <p className="text-sm text-muted-foreground">Generating flashcards...</p>
+                  </div>
+                </div>
       )}
     </AppShell>
   );

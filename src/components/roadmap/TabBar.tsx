@@ -26,8 +26,8 @@ export function TabBar({ tabs, activeTab, onTabChange }: TabBarProps) {
               relative flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium
               rounded-t-lg whitespace-nowrap shrink-0 transition-all duration-200
               ${isActive
-                ? `${tab.color} bg-white`
-                : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
+                              ? `${tab.color} bg-card`
+                              : 'text-muted-foreground hover:text-foreground/70 hover:bg-accent'
               }
             `}
           >

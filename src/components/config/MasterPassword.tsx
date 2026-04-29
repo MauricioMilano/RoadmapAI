@@ -69,9 +69,9 @@ export function MasterPassword({ mode, onSubmit, isLoading, error }: MasterPassw
       </CardHeader>
       <CardContent>
         {mode === 'create' && (
-          <Alert className="mb-4 bg-amber-50 border-amber-200">
-            <ShieldAlert className="w-4 h-4 text-amber-600" />
-            <AlertDescription className="text-amber-800 text-sm">
+          <Alert className="mb-4 bg-amber-950/30 border-amber-800/50">
+                      <ShieldAlert className="w-4 h-4 text-amber-400" />
+                      <AlertDescription className="text-amber-200 text-sm">
               This password cannot be recovered if lost. Your API credentials will be encrypted with it.
             </AlertDescription>
           </Alert>
@@ -117,7 +117,7 @@ export function MasterPassword({ mode, onSubmit, isLoading, error }: MasterPassw
           </Button>
 
           {mode === 'create' && (
-            <div className="flex items-start gap-2 text-xs text-slate-500">
+            <div className="flex items-start gap-2 text-xs text-muted-foreground">
               <Info className="w-3 h-3 mt-0.5 shrink-0" />
               <p>Your password is never stored. Only a cryptographic hash is saved to verify future logins.</p>
             </div>

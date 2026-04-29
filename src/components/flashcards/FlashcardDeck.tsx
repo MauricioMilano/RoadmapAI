@@ -44,11 +44,11 @@ export function FlashcardDeck({ flashcards, onClose, onUpdateFlashcard }: Flashc
 
   if (flashcards.length === 0) {
     return (
-      <div className="fixed inset-0 z-50 bg-white flex flex-col">
-        <div className="flex items-center justify-center flex-1 px-6">
-          <div className="text-center">
-            <Sparkles className="w-8 h-8 text-slate-300 mx-auto mb-3" />
-            <p className="text-sm text-slate-500">No flashcards yet</p>
+      <div className="fixed inset-0 z-50 bg-background flex flex-col">
+              <div className="flex items-center justify-center flex-1 px-6">
+                <div className="text-center">
+                  <Sparkles className="w-8 h-8 text-muted-foreground/40 mx-auto mb-3" />
+                  <p className="text-sm text-muted-foreground">No flashcards yet</p>
             <Button onClick={onClose} variant="outline" className="mt-4 rounded-xl">
               Close
             </Button>
@@ -60,14 +60,14 @@ export function FlashcardDeck({ flashcards, onClose, onUpdateFlashcard }: Flashc
 
   if (isComplete) {
     return (
-      <div className="fixed inset-0 z-50 bg-white flex flex-col">
-        <div className="flex items-center justify-center flex-1 px-6">
-          <div className="text-center max-w-sm">
-            <div className="p-4 rounded-full bg-emerald-50 w-fit mx-auto mb-4">
-              <Sparkles className="w-8 h-8 text-emerald-600" />
-            </div>
-            <h2 className="text-xl font-bold text-slate-900 mb-2">Deck Complete!</h2>
-            <p className="text-sm text-slate-500 mb-6">
+      <div className="fixed inset-0 z-50 bg-background flex flex-col">
+              <div className="flex items-center justify-center flex-1 px-6">
+                <div className="text-center max-w-sm">
+                  <div className="p-4 rounded-full bg-emerald-950/30 w-fit mx-auto mb-4">
+                    <Sparkles className="w-8 h-8 text-emerald-500" />
+                  </div>
+                  <h2 className="text-xl font-bold text-foreground mb-2">Deck Complete!</h2>
+                  <p className="text-sm text-muted-foreground mb-6">
               You reviewed all {flashcards.length} flashcards
             </p>
             <div className="flex gap-3 justify-center">
@@ -86,16 +86,16 @@ export function FlashcardDeck({ flashcards, onClose, onUpdateFlashcard }: Flashc
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-white flex flex-col">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
-        <button onClick={onClose} className="p-1 rounded-lg hover:bg-slate-100">
-          <X className="w-5 h-5 text-slate-500" />
-        </button>
-        <span className="text-sm font-medium text-slate-500">
-          {currentIndex + 1} of {flashcards.length}
-        </span>
-        <div className="w-7" />
-      </div>
+    <div className="fixed inset-0 z-50 bg-background flex flex-col">
+          <div className="flex items-center justify-between px-4 py-3 border-b">
+            <button onClick={onClose} className="p-1 rounded-lg hover:bg-accent">
+              <X className="w-5 h-5 text-muted-foreground" />
+            </button>
+            <span className="text-sm font-medium text-muted-foreground">
+              {currentIndex + 1} of {flashcards.length}
+            </span>
+            <div className="w-7" />
+          </div>
 
       <div className="px-4 pt-2">
         <Progress value={progress} className="h-1" />

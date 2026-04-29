@@ -24,47 +24,47 @@ export function LessonItem({
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="border-b border-slate-50 last:border-b-0">
-      <button
-        onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center gap-3 px-4 py-3 pl-10 text-left hover:bg-slate-50 transition-colors"
-      >
-        {lesson.completed ? (
-          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-        ) : (
-          <Circle className="w-4 h-4 text-slate-300 shrink-0" />
-        )}
-        <span className="flex-1 text-sm text-slate-700">{lesson.title}</span>
-        {lesson.description && (
-          <span className="text-xs text-slate-400 hidden sm:inline">{lesson.description}</span>
-        )}
-        {isExpanded ? (
-          <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-        ) : (
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-        )}
-      </button>
+    <div className="border-b last:border-b-0">
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="w-full flex items-center gap-3 px-4 py-3 pl-10 text-left hover:bg-accent transition-colors"
+          >
+            {lesson.completed ? (
+              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+            ) : (
+              <Circle className="w-4 h-4 text-muted-foreground/40 shrink-0" />
+            )}
+            <span className="flex-1 text-sm text-foreground/80">{lesson.title}</span>
+            {lesson.description && (
+              <span className="text-xs text-muted-foreground hidden sm:inline">{lesson.description}</span>
+            )}
+            {isExpanded ? (
+              <ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+            ) : (
+              <ChevronRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+            )}
+          </button>
 
       {isExpanded && (
         <div className="pb-2">
           {lesson.topics.map(topic => (
-            <div
-              key={topic.id}
-              className="flex items-center gap-2 px-4 py-2 pl-14 group"
-            >
-              <button
-                onClick={() => onToggleTopic(moduleId, lesson.id, topic.id)}
-                className="shrink-0"
-              >
-                {topic.completed ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                ) : (
-                  <Circle className="w-3.5 h-3.5 text-slate-300" />
-                )}
-              </button>
-              <span className={`flex-1 text-xs ${topic.completed ? 'text-slate-400 line-through' : 'text-slate-600'}`}>
-                {topic.title}
-              </span>
+                      <div
+                        key={topic.id}
+                        className="flex items-center gap-2 px-4 py-2 pl-14 group"
+                      >
+                        <button
+                          onClick={() => onToggleTopic(moduleId, lesson.id, topic.id)}
+                          className="shrink-0"
+                        >
+                          {topic.completed ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                          ) : (
+                            <Circle className="w-3.5 h-3.5 text-muted-foreground/40" />
+                          )}
+                        </button>
+                        <span className={`flex-1 text-xs ${topic.completed ? 'text-muted-foreground line-through' : 'text-foreground/70'}`}>
+                          {topic.title}
+                        </span>
               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button
                   onClick={() => onStudyTopic(topic.id, topic.title)}

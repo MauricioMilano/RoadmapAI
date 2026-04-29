@@ -8,6 +8,7 @@ import { RoadmapProvider } from "@/contexts/RoadmapContext";
 import { ChatProvider } from "@/contexts/ChatContext";
 import { ProgressProvider } from "@/contexts/ProgressContext";
 import { GenerationProvider } from "@/contexts/GenerationContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import Index from "./pages/Index";
 import Roadmaps from "./pages/Roadmaps";
 import RoadmapDetail from "./pages/RoadmapDetail";
@@ -20,28 +21,30 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <AuthProvider>
-        <RoadmapProvider>
-          <ChatProvider>
-            <ProgressProvider>
-              <GenerationProvider>
-                <Toaster />
-                <Sonner />
-                <BrowserRouter>
-                  <Routes>
-                    <Route path="/" element={<Index />} />
-                    <Route path="/roadmaps" element={<Roadmaps />} />
-                    <Route path="/roadmap/:id" element={<RoadmapDetail />} />
-                    <Route path="/chat" element={<Chat />} />
-                    <Route path="/config" element={<Config />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </BrowserRouter>
-              </GenerationProvider>
-            </ProgressProvider>
-          </ChatProvider>
-        </RoadmapProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <RoadmapProvider>
+            <ChatProvider>
+              <ProgressProvider>
+                <GenerationProvider>
+                  <Toaster />
+                  <Sonner />
+                  <BrowserRouter>
+                    <Routes>
+                      <Route path="/" element={<Index />} />
+                      <Route path="/roadmaps" element={<Roadmaps />} />
+                      <Route path="/roadmap/:id" element={<RoadmapDetail />} />
+                      <Route path="/chat" element={<Chat />} />
+                      <Route path="/config" element={<Config />} />
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+                  </BrowserRouter>
+                </GenerationProvider>
+              </ProgressProvider>
+            </ChatProvider>
+          </RoadmapProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

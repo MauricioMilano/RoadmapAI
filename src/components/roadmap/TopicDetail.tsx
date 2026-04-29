@@ -200,7 +200,7 @@ export function TopicDetailSheet({
       <SheetContent side="bottom" className="h-[85vh] rounded-t-2xl flex flex-col p-0">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1 shrink-0">
-          <div className="w-10 h-1 rounded-full bg-slate-300" />
+          <div className="w-10 h-1 rounded-full bg-muted-foreground/30" />
         </div>
 
         {/* Header */}
@@ -208,7 +208,7 @@ export function TopicDetailSheet({
           <SheetHeader className="text-left space-y-1">
             <SheetTitle className="text-base font-semibold">{topic.title}</SheetTitle>
             {topic.content && (
-              <SheetDescription className="text-xs text-slate-500 line-clamp-2">
+              <SheetDescription className="text-xs text-muted-foreground line-clamp-2">
                 {topic.content}
               </SheetDescription>
             )}

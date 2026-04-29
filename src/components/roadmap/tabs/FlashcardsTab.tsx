@@ -65,11 +65,11 @@ export function FlashcardsTab({
     if (isComplete) {
       return (
         <div className="flex flex-col items-center justify-center py-8 px-4">
-          <div className="p-4 rounded-full bg-emerald-50 w-fit mb-4">
-            <Sparkles className="w-8 h-8 text-emerald-600" />
-          </div>
-          <h3 className="text-lg font-bold text-slate-900 mb-1">Deck Complete!</h3>
-          <p className="text-xs text-slate-500 mb-5">
+          <div className="p-4 rounded-full bg-emerald-950/30 w-fit mb-4">
+                      <Sparkles className="w-8 h-8 text-emerald-500" />
+                    </div>
+                    <h3 className="text-lg font-bold text-foreground mb-1">Deck Complete!</h3>
+                    <p className="text-xs text-muted-foreground mb-5">
             You reviewed all {flashcards.length} flashcards
           </p>
           <div className="flex gap-2">
@@ -98,12 +98,12 @@ export function FlashcardsTab({
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-slate-500">
+          <span className="text-xs font-medium text-muted-foreground">
             {currentIndex + 1} of {flashcards.length}
           </span>
           {onExpand && (
             <Button variant="ghost" size="icon" className="h-7 w-7 rounded-lg" onClick={onExpand}>
-              <Maximize2 className="w-3.5 h-3.5 text-slate-400" />
+              <Maximize2 className="w-3.5 h-3.5 text-muted-foreground" />
             </Button>
           )}
         </div>
@@ -124,12 +124,12 @@ export function FlashcardsTab({
         placeholder="Custom prompt for flashcards (optional)"
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
-        className="min-h-[52px] text-xs resize-none rounded-xl border-slate-200 focus:border-emerald-300"
+        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-emerald-300"
       />
 
       <Button
         variant="outline"
-        className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 text-slate-700"
+        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-emerald-300 hover:bg-emerald-950/30 text-foreground/80"
         onClick={async () => {
           const basePrompt = generateFlashcardsPrompt(topicTitle, topicContent, courseDescription);
           const finalPrompt = customPrompt

@@ -139,12 +139,12 @@ export function SummaryTab({
         placeholder="Custom prompt to refine the summary (optional)"
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
-        className="min-h-[52px] text-xs resize-none rounded-xl border-slate-200 focus:border-indigo-300"
+        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-indigo-300"
       />
 
       <Button
         variant="outline"
-        className="w-full justify-start gap-2.5 h-11 rounded-xl border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700"
+        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-indigo-300 hover:bg-indigo-950/30 text-foreground/80"
         onClick={handleGenerateSummary}
         disabled={isGenerating}
       >
@@ -163,7 +163,7 @@ export function SummaryTab({
       </Button>
 
       {generatedSummary && (
-        <div className="relative p-4 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100">
+        <div className="relative p-4 bg-gradient-to-br from-indigo-950/40 to-blue-950/40 rounded-xl border border-indigo-900/50">
           <div className="absolute top-3 right-3 flex items-center gap-1">
             <Button
               variant="ghost"
@@ -171,7 +171,7 @@ export function SummaryTab({
               className="h-8 w-8 rounded-full hover:bg-white/60"
               onClick={() => setReadModeOpen(true)}
             >
-              <Maximize2 className="w-4 h-4 text-slate-500" />
+              <Maximize2 className="w-4 h-4 text-muted-foreground" />
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -179,7 +179,7 @@ export function SummaryTab({
                   <MoreHorizontal className="w-4 h-4 text-slate-500" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-lg border-slate-200">
+              <DropdownMenuContent align="end" className="rounded-lg border">
                 {isEditing ? (
                   <DropdownMenuItem onClick={handleSave} className="gap-2 cursor-pointer">
                     <Save className="w-3.5 h-3.5 text-emerald-600" />
@@ -206,7 +206,7 @@ export function SummaryTab({
               className="min-h-[160px] text-sm leading-relaxed bg-white/80 resize-none rounded-lg border-indigo-300"
             />
           ) : (
-            <div className="prose prose-sm prose-indigo max-w-none text-slate-700 pr-10">
+            <div className="prose prose-sm prose-indigo max-w-none text-foreground/80 pr-10">
               <ReactMarkdown>{summaryText}</ReactMarkdown>
             </div>
           )}
@@ -214,8 +214,8 @@ export function SummaryTab({
       )}
 
       {existingSummary && !generatedSummary && (
-        <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-          <p className="text-xs text-slate-500 flex items-center gap-1.5">
+        <div className="p-3 bg-accent rounded-xl border">
+                  <p className="text-xs text-muted-foreground flex items-center gap-1.5">
             <FileText className="w-3 h-3" />
             You have a saved summary for this topic. Generate a new one or load from History tab.
           </p>

@@ -115,29 +115,29 @@ export default function Index() {
         {/* Stats */}
         {roadmaps.length > 0 && (
           <div className="grid grid-cols-3 gap-3">
-            <Card className="border-slate-200">
-              <CardContent className="p-3 text-center">
-                <BookOpen className="w-4 h-4 text-indigo-500 mx-auto mb-1" />
-                <p className="text-lg font-bold text-slate-900">{roadmaps.length}</p>
-                <p className="text-[10px] text-slate-500">Roadmaps</p>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200">
-              <CardContent className="p-3 text-center">
-                <Brain className="w-4 h-4 text-amber-500 mx-auto mb-1" />
-                <p className="text-lg font-bold text-slate-900">{totalCompletedTopics}</p>
-                <p className="text-[10px] text-slate-500">Completed</p>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200">
-              <CardContent className="p-3 text-center">
-                <TrendingUp className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
-                <p className="text-lg font-bold text-slate-900">
-                  {totalTopics > 0 ? Math.round((totalCompletedTopics / totalTopics) * 100) : 0}%
-                </p>
-                <p className="text-[10px] text-slate-500">Progress</p>
-              </CardContent>
-            </Card>
+            <Card className="border">
+                          <CardContent className="p-3 text-center">
+                            <BookOpen className="w-4 h-4 text-indigo-500 mx-auto mb-1" />
+                            <p className="text-lg font-bold text-foreground">{roadmaps.length}</p>
+                            <p className="text-[10px] text-muted-foreground">Roadmaps</p>
+                          </CardContent>
+                        </Card>
+                        <Card className="border">
+                          <CardContent className="p-3 text-center">
+                            <Brain className="w-4 h-4 text-amber-500 mx-auto mb-1" />
+                            <p className="text-lg font-bold text-foreground">{totalCompletedTopics}</p>
+                            <p className="text-[10px] text-muted-foreground">Completed</p>
+                          </CardContent>
+                        </Card>
+                        <Card className="border">
+                          <CardContent className="p-3 text-center">
+                            <TrendingUp className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
+                            <p className="text-lg font-bold text-foreground">
+                              {totalTopics > 0 ? Math.round((totalCompletedTopics / totalTopics) * 100) : 0}%
+                            </p>
+                            <p className="text-[10px] text-muted-foreground">Progress</p>
+                          </CardContent>
+                        </Card>
           </div>
         )}
 
@@ -145,7 +145,7 @@ export default function Index() {
         {recentRoadmaps.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-slate-900">Recent Roadmaps</h3>
+              <h3 className="text-sm font-semibold text-foreground">Recent Roadmaps</h3>
               <Button
                 variant="ghost"
                 size="sm"
@@ -165,22 +165,22 @@ export default function Index() {
                     onClick={() => {
                       navigate(`/roadmap/${roadmap.id}`);
                     }}
-                    className="w-full bg-white rounded-xl border border-slate-200 p-4 text-left hover:border-indigo-200 hover:shadow-sm transition-all"
+                    className="w-full bg-card rounded-xl border p-4 text-left hover:border-primary/30 hover:shadow-sm transition-all"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-sm font-medium text-slate-900 truncate">
-                          {roadmap.title}
-                        </h4>
-                        <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
-                          {roadmap.description}
-                        </p>
-                        <div className="flex items-center gap-2 mt-2">
-                          <Progress value={progress} className="h-1.5 flex-1 max-w-[100px]" />
-                          <span className="text-[10px] font-medium text-slate-400">{progress}%</span>
-                        </div>
+                        <h4 className="text-sm font-medium text-foreground truncate">
+                                                  {roadmap.title}
+                                                </h4>
+                                                <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
+                                                  {roadmap.description}
+                                                </p>
+                                                <div className="flex items-center gap-2 mt-2">
+                                                  <Progress value={progress} className="h-1.5 flex-1 max-w-[100px]" />
+                                                  <span className="text-[10px] font-medium text-muted-foreground">{progress}%</span>
+                                                </div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-300 mt-1 shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground/40 mt-1 shrink-0" />
                     </div>
                   </button>
                 );
@@ -195,10 +195,10 @@ export default function Index() {
             <div className="p-4 rounded-full bg-indigo-50 w-fit mx-auto mb-4">
               <Map className="w-8 h-8 text-indigo-500" />
             </div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-1">
-              Start your learning journey
-            </h3>
-            <p className="text-sm text-slate-500 max-w-[260px] mx-auto">
+            <h3 className="text-lg font-semibold text-foreground mb-1">
+                          Start your learning journey
+                        </h3>
+                        <p className="text-sm text-muted-foreground max-w-[260px] mx-auto">
               Type a topic above and let AI create a structured learning path for you
             </p>
           </div>
@@ -206,27 +206,27 @@ export default function Index() {
 
         {/* Config reminder */}
         {!isConfigured && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-            <div className="flex items-start gap-3">
-              <div className="p-1.5 rounded-lg bg-amber-100">
-                <Zap className="w-4 h-4 text-amber-600" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-sm font-medium text-amber-800">Configure your AI provider</h4>
-                <p className="text-xs text-amber-700 mt-0.5">
-                  Set up an OpenAI-compatible provider to generate roadmaps
-                </p>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => navigate('/config')}
-                  className="mt-2 border-amber-300 text-amber-800 hover:bg-amber-100 rounded-xl text-xs h-8"
-                >
-                  Go to Settings
-                </Button>
-              </div>
-            </div>
-          </div>
+          <div className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="p-1.5 rounded-lg bg-amber-900/50">
+                          <Zap className="w-4 h-4 text-amber-300" />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="text-sm font-medium text-amber-200">Configure your AI provider</h4>
+                          <p className="text-xs text-amber-300/80 mt-0.5">
+                            Set up an OpenAI-compatible provider to generate roadmaps
+                          </p>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => navigate('/config')}
+                            className="mt-2 border-amber-700 text-amber-200 hover:bg-amber-900/50 rounded-xl text-xs h-8"
+                          >
+                            Go to Settings
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
         )}
       </div>
     </AppShell>

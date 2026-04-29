@@ -62,13 +62,13 @@ export function HistoryTab({
   if (savedSummaries.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 px-4">
-        <div className="p-3 rounded-full bg-slate-100 w-fit mb-3">
-          <Archive className="w-6 h-6 text-slate-400" />
-        </div>
-        <p className="text-sm text-slate-500 text-center">
-          Nenhum resumo salvo ainda.
-        </p>
-        <p className="text-xs text-slate-400 mt-1 text-center">
+        <div className="p-3 rounded-full bg-accent w-fit mb-3">
+                  <Archive className="w-6 h-6 text-muted-foreground" />
+                </div>
+                <p className="text-sm text-muted-foreground text-center">
+                  Nenhum resumo salvo ainda.
+                </p>
+                <p className="text-xs text-muted-foreground/70 mt-1 text-center">
           Gere e salve resumos na aba "Resumo" para vê-los aqui.
         </p>
       </div>
@@ -80,7 +80,7 @@ export function HistoryTab({
       {savedSummaries.map((s) => (
         <div
           key={s.topicId}
-          className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm transition-all hover:shadow-md"
+          className="p-3.5 rounded-xl bg-card border shadow-sm transition-all hover:shadow-md"
         >
           {editingId === s.topicId ? (
             <div className="space-y-2">
@@ -103,12 +103,12 @@ export function HistoryTab({
             <>
               <div className="flex items-start justify-between gap-2 mb-1.5">
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-sm font-medium text-slate-900 truncate">
-                    {s.topicTitle}
-                  </h4>
-                  <div className="flex items-center gap-1 mt-0.5">
-                    <Clock className="w-3 h-3 text-slate-400" />
-                    <span className="text-[10px] text-slate-400">
+                  <h4 className="text-sm font-medium text-foreground truncate">
+                                      {s.topicTitle}
+                                    </h4>
+                                    <div className="flex items-center gap-1 mt-0.5">
+                                      <Clock className="w-3 h-3 text-muted-foreground" />
+                                      <span className="text-[10px] text-muted-foreground">
                       {new Date(s.createdAt).toLocaleDateString('pt-BR', {
                         day: 'numeric',
                         month: 'short',
@@ -119,27 +119,27 @@ export function HistoryTab({
                 </div>
                 <div className="flex gap-0.5 shrink-0">
                   <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 text-slate-400 hover:text-indigo-600 rounded-lg"
+                                      variant="ghost"
+                                      size="icon"
+                                      className="h-7 w-7 text-muted-foreground hover:text-indigo-600 rounded-lg"
                     onClick={() => setReadModeSummary(s)}
                     title="Abrir modo leitura"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                   </Button>
                   <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 text-slate-400 hover:text-amber-600 rounded-lg"
+                                      variant="ghost"
+                                      size="icon"
+                                      className="h-7 w-7 text-muted-foreground hover:text-amber-600 rounded-lg"
                     onClick={() => handleStartEdit(s)}
                     title="Editar"
                   >
                     <Edit className="w-3.5 h-3.5" />
                   </Button>
                   <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 text-slate-400 hover:text-red-600 rounded-lg"
+                                      variant="ghost"
+                                      size="icon"
+                                      className="h-7 w-7 text-muted-foreground hover:text-red-600 rounded-lg"
                     onClick={() => onDeleteSummary(s.topicId)}
                     title="Excluir"
                   >
@@ -147,7 +147,7 @@ export function HistoryTab({
                   </Button>
                 </div>
               </div>
-              <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+              <p className="text-xs text-foreground/70 line-clamp-2 leading-relaxed">
                 {s.summaryText}
               </p>
             </>

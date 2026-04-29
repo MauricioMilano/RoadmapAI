@@ -36,18 +36,18 @@ export function Flashcard({ flashcard, onNext, isFlippingBack }: FlashcardProps)
         }`}
       >
         {/* Front */}
-        <div className="absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center p-6 backface-hidden">
-          <p className="text-lg font-medium text-slate-800 text-center leading-relaxed">
-            {flashcard.front}
-          </p>
-          {!isFlipped && (
-            <p className="absolute bottom-4 text-xs text-slate-400">Tap to reveal</p>
-          )}
-        </div>
-
-        {/* Back */}
-        <div className="absolute inset-0 bg-indigo-50 rounded-2xl border border-indigo-100 shadow-sm flex items-center justify-center p-6 backface-hidden rotate-y-180">
-          <p className="text-base text-slate-700 text-center leading-relaxed">
+        <div className="absolute inset-0 bg-card rounded-2xl border shadow-sm flex items-center justify-center p-6 backface-hidden">
+                  <p className="text-lg font-medium text-foreground text-center leading-relaxed">
+                    {flashcard.front}
+                  </p>
+                  {!isFlipped && (
+                    <p className="absolute bottom-4 text-xs text-muted-foreground">Tap to reveal</p>
+                  )}
+                </div>
+        
+                {/* Back */}
+                <div className="absolute inset-0 bg-primary/10 rounded-2xl border border-primary/20 shadow-sm flex items-center justify-center p-6 backface-hidden rotate-y-180">
+                  <p className="text-base text-foreground/80 text-center leading-relaxed">
             {flashcard.back}
           </p>
         </div>

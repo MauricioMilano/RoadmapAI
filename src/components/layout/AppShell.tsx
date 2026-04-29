@@ -13,18 +13,18 @@ export function AppShell({ children, hideNav }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Desktop menu button */}
-      <div className="hidden md:block fixed top-4 left-4 z-50">
-        <Button
-          variant="outline"
-          size="icon"
-          className="rounded-xl bg-white/90 backdrop-blur shadow-sm border-slate-200 h-10 w-10"
-          onClick={() => setMenuOpen(true)}
-        >
-          <Menu className="w-5 h-5 text-slate-700" />
-        </Button>
-      </div>
+    <div className="min-h-screen bg-background flex flex-col">
+          {/* Desktop menu button */}
+          <div className="hidden md:block fixed top-4 left-4 z-50">
+            <Button
+              variant="outline"
+              size="icon"
+              className="rounded-xl bg-background/90 backdrop-blur shadow-sm border h-10 w-10"
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu className="w-5 h-5 text-foreground/70" />
+            </Button>
+          </div>
 
       <MainMenu open={menuOpen} onOpenChange={setMenuOpen} />
 

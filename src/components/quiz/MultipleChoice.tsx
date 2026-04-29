@@ -12,26 +12,26 @@ export function MultipleChoice({ question, onAnswer, showResult, selectedAnswer 
   if (!question.options) return null;
 
   const getOptionStyle = (option: string) => {
-    if (!showResult) {
-      return selectedAnswer === option
-        ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-        : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50';
-    }
-
-    if (option === question.correctAnswer) {
-      return 'border-emerald-300 bg-emerald-50 text-emerald-700';
-    }
-
-    if (selectedAnswer === option && option !== question.correctAnswer) {
-      return 'border-red-300 bg-red-50 text-red-700';
-    }
-
-    return 'border-slate-200 opacity-60';
-  };
+      if (!showResult) {
+        return selectedAnswer === option
+          ? 'border-indigo-300 bg-indigo-950/30 text-indigo-300'
+          : 'border hover:border-foreground/30 hover:bg-accent';
+      }
+  
+      if (option === question.correctAnswer) {
+        return 'border-emerald-300 bg-emerald-950/30 text-emerald-300';
+      }
+  
+      if (selectedAnswer === option && option !== question.correctAnswer) {
+        return 'border-red-300 bg-red-950/30 text-red-300';
+      }
+  
+      return 'border opacity-60';
+    };
 
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-slate-700 mb-3">{question.question}</p>
+      <p className="text-sm font-medium text-foreground/80 mb-3">{question.question}</p>
       {question.options.map((option, idx) => (
         <button
           key={idx}
