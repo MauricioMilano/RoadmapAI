@@ -7,10 +7,9 @@ import { EncryptionStatus } from '@/components/config/EncryptionStatus';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
-import { Lock, Unlock, Trash2, ShieldAlert, Sun, Moon } from 'lucide-react';
+import { Lock, Unlock, Trash2, Sun, Moon, Monitor } from 'lucide-react';
 import type { AIProvider } from '@/types';
 
 export default function Config() {
@@ -28,7 +27,6 @@ export default function Config() {
   } = useAuth();
 
   const [showChangePassword, setShowChangePassword] = useState(false);
-  const [showUnlock, setShowUnlock] = useState(false);
 
   const handleSaveProvider = async (p: AIProvider) => {
     await configureProvider(p);
@@ -66,41 +64,52 @@ export default function Config() {
     );
   }
 
-  const { theme, toggleTheme } = useTheme();
-  
-    return (
-      <AppShell>
-        <TopBar title="Settings" />
-  
-        <div className="px-4 py-6 space-y-6">
-          {/* Appearance */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-primary/10">
-                {theme === 'dark' ? (
-                  <Moon className="w-4 h-4 text-primary" />
-                ) : (
-                  <Sun className="w-4 h-4 text-primary" />
-                )}
-              </div>
-              <div>
-                <h2 className="text-sm font-medium text-foreground">Dark Mode</h2>
-                <p className="text-xs text-muted-foreground">Switch between light and dark appearance</p>
-              </div>
-            </div>
-            <Switch checked={theme === 'dark'} onCheckedChange={toggleTheme} />
+  const { theme, setTheme } = useTheme();
+
+  const themeOptions = [
+    { value: 'light' as const, label: 'Light', icon: Sun },
+    { value: 'dark' as const, label: 'Dark', icon: Moon },
+    { value: 'system' as const, label: 'System', icon: Monitor },
+  ];
+
+  return (
+    <AppShell>
+      <TopBar title="Settings" />
+
+      <div className="px-4 py-6 space-y-6">
+        {/* Appearance */}
+        <div>
+          <h2 className="text-sm font-medium text-foreground mb-3">Appearance</h2>
+          <div className="grid grid-cols-3 gap-2">
+            {themeOptions.map(({ value, label, icon: Icon }) => (
+              <button
+                key={value}
+                onClick={() => setTheme(value)}
+                className={`
+                  flex flex-col items-center gap-2 p-3 rounded-xl border transition-all
+                  ${theme === value
+                    ? 'border-primary bg-primary/10 text-primary'
+                    : 'border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground'
+                  }
+                `}
+              >
+                <Icon className="w-5 h-5" />
+                <span className="text-xs font-medium">{label}</span>
+              </button>
+            ))}
           </div>
-  
-          <div className="h-px bg-border" />
-  
-          {/* Encryption Status */}
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-sm font-medium text-foreground">Security</h2>
-              <p className="text-xs text-muted-foreground">Your data protection status</p>
-            </div>
-            <EncryptionStatus hasPassword={hasPassword} isAuthenticated={isAuthenticated} />
+        </div>
+
+        <div className="h-px bg-border" />
+
+        {/* Encryption Status */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-medium text-foreground">Security</h2>
+            <p className="text-xs text-muted-foreground">Your data protection status</p>
           </div>
+          <EncryptionStatus hasPassword={hasPassword} isAuthenticated={isAuthenticated} />
+        </div>
 
         {error && (
           <Alert variant="destructive">
@@ -156,7 +165,7 @@ export default function Config() {
         )}
 
         {/* Danger Zone */}
-                <div className="pt-4 border-t">
+        <div className="pt-4 border-t">
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="destructive" className="w-full">
