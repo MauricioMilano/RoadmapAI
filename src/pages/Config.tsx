@@ -174,7 +174,7 @@ export default function Config() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={clearAll} className="bg-red-600 hover:bg-red-700">
+                <AlertDialogAction onClick={clearAll} className="bg-destructive hover:bg-destructive/90">
                   Delete Everything
                 </AlertDialogAction>
               </AlertDialogFooter>

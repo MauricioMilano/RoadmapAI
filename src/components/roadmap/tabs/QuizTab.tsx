@@ -109,13 +109,13 @@ export function QuizTab({
     return (
       <div className="flex flex-col items-center justify-center py-8 px-4">
         <div className="p-4 rounded-full bg-primary/10 w-fit mb-4">
-                  <Brain className="w-8 h-8 text-indigo-600" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground mb-1">Quiz Complete!</h3>
-                <p className="text-3xl font-bold text-indigo-600 mb-1">
-                  {correctCount}/{questions.length}
-                </p>
-                <p className="text-xs text-muted-foreground mb-5">
+          <Brain className="w-8 h-8 text-primary" />
+        </div>
+        <h3 className="text-lg font-bold text-foreground mb-1">Quiz Complete!</h3>
+        <p className="text-3xl font-bold text-primary mb-1">
+          {correctCount}/{questions.length}
+        </p>
+        <p className="text-xs text-muted-foreground mb-5">
           {correctCount === questions.length
             ? 'Perfect score! Excellent work!'
             : correctCount >= questions.length / 2
@@ -185,12 +185,12 @@ export function QuizTab({
         placeholder="Custom prompt for quiz (optional)"
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
-        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-amber-300"
+        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-primary"
       />
 
       <Button
         variant="outline"
-        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-amber-300 hover:bg-amber-950/30 text-foreground/80"
+        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-primary hover:bg-primary/10 text-foreground/80"
         onClick={async () => {
           const basePrompt = generateQuizPrompt(topicTitle, topicContent, courseDescription);
           const finalPrompt = customPrompt
@@ -201,9 +201,9 @@ export function QuizTab({
         disabled={isGenerating}
       >
         {isGenerating ? (
-          <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
+          <Loader2 className="w-4 h-4 animate-spin text-primary" />
         ) : (
-          <Brain className="w-4 h-4 text-amber-500" />
+          <Brain className="w-4 h-4 text-primary" />
         )}
         <span className="text-sm">
           {isGenerating ? 'Generating quiz...' : 'Generate Quiz'}

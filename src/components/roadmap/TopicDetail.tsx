@@ -33,11 +33,11 @@ function saveSummaries(summaries: SavedSummary[]) {
 }
 
 const TABS: Tab[] = [
-  { id: 'summary', label: 'Resumo', icon: FileText, color: 'text-indigo-500' },
-  { id: 'quiz', label: 'Quiz', icon: Brain, color: 'text-amber-500' },
-  { id: 'flashcards', label: 'Flashcards', icon: Sparkles, color: 'text-emerald-500' },
-  { id: 'question', label: 'Pergunta', icon: MessageSquare, color: 'text-sky-500' },
-  { id: 'history', label: 'Histórico', icon: Clock, color: 'text-slate-500' },
+  { id: 'summary', label: 'Resumo', icon: FileText },
+  { id: 'quiz', label: 'Quiz', icon: Brain },
+  { id: 'flashcards', label: 'Flashcards', icon: Sparkles },
+  { id: 'question', label: 'Pergunta', icon: MessageSquare },
+  { id: 'history', label: 'Histórico', icon: Clock },
 ];
 
 interface TopicDetailContentProps {

@@ -71,7 +71,7 @@ export default function Chat() {
               variant="ghost"
               size="sm"
               onClick={clearChat}
-              className="text-slate-400 hover:text-red-500"
+              className="text-muted-foreground hover:text-destructive"
             >
               <Trash2 className="w-4 h-4" />
             </Button>

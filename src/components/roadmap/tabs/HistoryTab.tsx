@@ -53,7 +53,6 @@ export function HistoryTab({
   };
 
   const handleImprove = (instruction: string) => {
-    // For now, just update the text with a note — real improvement would need generation
     if (!readModeSummary) return;
     const improved = `[Improved: ${instruction}]\n\n${readModeSummary.summaryText}`;
     handleUpdateFromDialog(improved);
@@ -63,12 +62,12 @@ export function HistoryTab({
     return (
       <div className="flex flex-col items-center justify-center py-12 px-4">
         <div className="p-3 rounded-full bg-accent w-fit mb-3">
-                  <Archive className="w-6 h-6 text-muted-foreground" />
-                </div>
-                <p className="text-sm text-muted-foreground text-center">
-                  Nenhum resumo salvo ainda.
-                </p>
-                <p className="text-xs text-muted-foreground/70 mt-1 text-center">
+          <Archive className="w-6 h-6 text-muted-foreground" />
+        </div>
+        <p className="text-sm text-muted-foreground text-center">
+          Nenhum resumo salvo ainda.
+        </p>
+        <p className="text-xs text-muted-foreground/70 mt-1 text-center">
           Gere e salve resumos na aba "Resumo" para vê-los aqui.
         </p>
       </div>
@@ -104,11 +103,11 @@ export function HistoryTab({
               <div className="flex items-start justify-between gap-2 mb-1.5">
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-medium text-foreground truncate">
-                                      {s.topicTitle}
-                                    </h4>
-                                    <div className="flex items-center gap-1 mt-0.5">
-                                      <Clock className="w-3 h-3 text-muted-foreground" />
-                                      <span className="text-[10px] text-muted-foreground">
+                    {s.topicTitle}
+                  </h4>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <Clock className="w-3 h-3 text-muted-foreground" />
+                    <span className="text-[10px] text-muted-foreground">
                       {new Date(s.createdAt).toLocaleDateString('pt-BR', {
                         day: 'numeric',
                         month: 'short',
@@ -119,27 +118,27 @@ export function HistoryTab({
                 </div>
                 <div className="flex gap-0.5 shrink-0">
                   <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-7 w-7 text-muted-foreground hover:text-indigo-600 rounded-lg"
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 text-muted-foreground hover:text-icon-primary rounded-lg"
                     onClick={() => setReadModeSummary(s)}
                     title="Abrir modo leitura"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                   </Button>
                   <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-7 w-7 text-muted-foreground hover:text-amber-600 rounded-lg"
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 text-muted-foreground hover:text-status-warning rounded-lg"
                     onClick={() => handleStartEdit(s)}
                     title="Editar"
                   >
                     <Edit className="w-3.5 h-3.5" />
                   </Button>
                   <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-7 w-7 text-muted-foreground hover:text-red-600 rounded-lg"
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 text-muted-foreground hover:text-destructive rounded-lg"
                     onClick={() => onDeleteSummary(s.topicId)}
                     title="Excluir"
                   >

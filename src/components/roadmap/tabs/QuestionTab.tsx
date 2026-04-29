@@ -41,7 +41,7 @@ export function QuestionTab({
           placeholder="Digite sua pergunta sobre este tópico..."
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          className="min-h-[80px] text-sm resize-none rounded-xl border focus:border-sky-300"
+          className="min-h-[80px] text-sm resize-none rounded-xl border focus:border-primary"
         />
         <Button
           onClick={handleAsk}
@@ -59,12 +59,12 @@ export function QuestionTab({
       </div>
 
       {answer && (
-        <div className="p-4 bg-gradient-to-br from-sky-950/40 to-blue-950/40 rounded-xl border border-sky-900/50">
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <MessageSquare className="w-3.5 h-3.5 text-sky-400" />
-                    <span className="text-xs font-medium text-sky-400">Resposta</span>
-                  </div>
-                  <p className="text-sm text-foreground/80 leading-relaxed whitespace-pre-wrap">
+        <div className="p-4 bg-accent rounded-xl border">
+          <div className="flex items-center gap-1.5 mb-2">
+            <MessageSquare className="w-3.5 h-3.5 text-icon-primary" />
+            <span className="text-xs font-medium text-icon-primary">Resposta</span>
+          </div>
+          <p className="text-sm text-foreground/80 leading-relaxed whitespace-pre-wrap">
             {answer}
           </p>
         </div>

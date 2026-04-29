@@ -215,7 +215,7 @@ export default function RoadmapDetail() {
           <div className="px-4 py-4 shrink-0 space-y-3">
             {/* Description */}
             {roadmap.description && (
-              <div className="bg-gradient-to-br from-indigo-950/40 to-blue-950/40 rounded-xl border border-indigo-900/50 p-4">
+              <div className="bg-accent rounded-xl border p-4">
                               <p className="text-sm text-foreground/80 leading-relaxed">
                                 {roadmap.description}
                               </p>
@@ -226,7 +226,7 @@ export default function RoadmapDetail() {
             <div className="bg-card rounded-xl border p-4">
                           <div className="flex items-center justify-between mb-2">
                             <h2 className="text-sm font-medium text-foreground/80">Overall Progress</h2>
-                            <span className="text-lg font-bold text-indigo-600">{progress}%</span>
+                            <span className="text-lg font-bold text-primary">{progress}%</span>
                           </div>
                           <Progress value={progress} className="h-2" />
                           <p className="text-xs text-muted-foreground mt-2">
@@ -308,7 +308,7 @@ export default function RoadmapDetail() {
       {isGeneratingQuiz && (
         <div className="fixed inset-0 z-50 bg-background/80 flex items-center justify-center">
                   <div className="text-center">
-                    <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mx-auto mb-3" />
+                    <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-3" />
                     <p className="text-sm text-muted-foreground">Generating quiz...</p>
                   </div>
                 </div>
@@ -330,7 +330,7 @@ export default function RoadmapDetail() {
       {isGeneratingFlashcards && (
         <div className="fixed inset-0 z-50 bg-background/80 flex items-center justify-center">
                   <div className="text-center">
-                    <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mx-auto mb-3" />
+                    <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-3" />
                     <p className="text-sm text-muted-foreground">Generating flashcards...</p>
                   </div>
                 </div>

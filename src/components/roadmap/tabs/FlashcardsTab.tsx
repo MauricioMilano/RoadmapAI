@@ -65,11 +65,11 @@ export function FlashcardsTab({
     if (isComplete) {
       return (
         <div className="flex flex-col items-center justify-center py-8 px-4">
-          <div className="p-4 rounded-full bg-emerald-950/30 w-fit mb-4">
-                      <Sparkles className="w-8 h-8 text-emerald-500" />
-                    </div>
-                    <h3 className="text-lg font-bold text-foreground mb-1">Deck Complete!</h3>
-                    <p className="text-xs text-muted-foreground mb-5">
+          <div className="p-4 rounded-full bg-status-success/30 w-fit mb-4">
+            <Sparkles className="w-8 h-8 text-status-success" />
+          </div>
+          <h3 className="text-lg font-bold text-foreground mb-1">Deck Complete!</h3>
+          <p className="text-xs text-muted-foreground mb-5">
             You reviewed all {flashcards.length} flashcards
           </p>
           <div className="flex gap-2">
@@ -124,12 +124,12 @@ export function FlashcardsTab({
         placeholder="Custom prompt for flashcards (optional)"
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
-        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-emerald-300"
+        className="min-h-[52px] text-xs resize-none rounded-xl border focus:border-primary"
       />
 
       <Button
         variant="outline"
-        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-emerald-300 hover:bg-emerald-950/30 text-foreground/80"
+        className="w-full justify-start gap-2.5 h-11 rounded-xl border hover:border-primary hover:bg-primary/10 text-foreground/80"
         onClick={async () => {
           const basePrompt = generateFlashcardsPrompt(topicTitle, topicContent, courseDescription);
           const finalPrompt = customPrompt
@@ -140,9 +140,9 @@ export function FlashcardsTab({
         disabled={isGenerating}
       >
         {isGenerating ? (
-          <Loader2 className="w-4 h-4 animate-spin text-emerald-500" />
+          <Loader2 className="w-4 h-4 animate-spin text-primary" />
         ) : (
-          <Sparkles className="w-4 h-4 text-emerald-500" />
+          <Sparkles className="w-4 h-4 text-primary" />
         )}
         <span className="text-sm">
           {isGenerating ? 'Generating flashcards...' : 'Generate Flashcards'}

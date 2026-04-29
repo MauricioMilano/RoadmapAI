@@ -78,23 +78,23 @@ export function ReadModeDialog({
       <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0 rounded-2xl border overflow-hidden">
         {/* Header */}
         <DialogHeader className="px-6 pt-6 pb-4 border-b shrink-0">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-2">
-                      <FileText className="w-5 h-5 text-indigo-500" />
-                      <DialogTitle className="text-lg font-semibold text-foreground">
-                        {topicTitle}
-                      </DialogTitle>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 rounded-full hover:bg-accent"
-                      onClick={() => onOpenChange(false)}
-                    >
-                      <X className="w-4 h-4 text-muted-foreground" />
-                    </Button>
-                  </div>
-                </DialogHeader>
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-2">
+              <FileText className="w-5 h-5 text-icon-primary" />
+              <DialogTitle className="text-lg font-semibold text-foreground">
+                {topicTitle}
+              </DialogTitle>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 rounded-full hover:bg-accent"
+              onClick={() => onOpenChange(false)}
+            >
+              <X className="w-4 h-4 text-muted-foreground" />
+            </Button>
+          </div>
+        </DialogHeader>
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
@@ -102,17 +102,17 @@ export function ReadModeDialog({
             <Textarea
               value={localText}
               onChange={(e) => setLocalText(e.target.value)}
-              className="min-h-[400px] text-sm leading-relaxed resize-none rounded-xl border-indigo-300 focus:border-indigo-400"
+              className="min-h-[400px] text-sm leading-relaxed resize-none rounded-xl border focus:border-primary"
             />
           ) : (
-            <div className="prose prose-sm prose-indigo max-w-none text-foreground/80">
+            <div className="prose prose-sm max-w-none text-foreground/80">
               <ReactMarkdown
                 components={{
                   code({ node, className, children, ...rest }) {
                     const inline = (rest as any).inline;
                     const match = /language-(\w+)/.exec(className || '');
                     return !inline && match ? (
-                      <pre className="bg-slate-900 text-slate-100 rounded-lg p-4 overflow-x-auto text-sm">
+                      <pre className="bg-muted text-foreground rounded-lg p-4 overflow-x-auto text-sm">
                         <code className={className} {...rest}>
                           {children}
                         </code>
@@ -138,15 +138,15 @@ export function ReadModeDialog({
               <>
                 <Button
                   onClick={handleSave}
-                  className="h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white gap-2"
+                  className="h-9 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 gap-2"
                 >
                   <Save className="w-4 h-4" />
                   Save
                 </Button>
                 <Button
-                                  variant="outline"
-                                  onClick={handleCancel}
-                                  className="h-9 rounded-xl border hover:bg-accent gap-2"
+                  variant="outline"
+                  onClick={handleCancel}
+                  className="h-9 rounded-xl border hover:bg-accent gap-2"
                 >
                   Cancel
                 </Button>
@@ -154,32 +154,32 @@ export function ReadModeDialog({
             ) : (
               <>
                 <Button
-                                  variant="outline"
-                                  onClick={() => setIsEditing(true)}
-                                  className="h-9 rounded-xl border hover:border-indigo-300 hover:bg-indigo-950/30 gap-2"
+                  variant="outline"
+                  onClick={() => setIsEditing(true)}
+                  className="h-9 rounded-xl border hover:border-primary hover:bg-primary/10 gap-2"
                 >
-                  <Edit className="w-4 h-4 text-indigo-500" />
+                  <Edit className="w-4 h-4 text-icon-primary" />
                   Edit
                 </Button>
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
-                                          variant="outline"
-                                          disabled={isGenerating}
-                                          className="h-9 rounded-xl border hover:border-indigo-300 hover:bg-indigo-950/30 gap-2"
+                      variant="outline"
+                      disabled={isGenerating}
+                      className="h-9 rounded-xl border hover:border-primary hover:bg-primary/10 gap-2"
                     >
                       {isGenerating ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
+                        <Loader2 className="w-4 h-4 animate-spin text-icon-primary" />
                       ) : (
-                        <Sparkles className="w-4 h-4 text-amber-500" />
+                        <Sparkles className="w-4 h-4 text-icon-primary" />
                       )}
                       Improve
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
-                                      align="start"
-                                      className="rounded-xl border w-56"
+                    align="start"
+                    className="rounded-xl border w-56"
                   >
                     {improvementOptions.map((opt) => (
                       <DropdownMenuItem
@@ -194,9 +194,9 @@ export function ReadModeDialog({
                 </DropdownMenu>
 
                 <Button
-                                  variant="ghost"
-                                  onClick={onDelete}
-                                  className="h-9 rounded-xl text-red-600 hover:bg-red-950/30 gap-2"
+                  variant="ghost"
+                  onClick={onDelete}
+                  className="h-9 rounded-xl text-destructive hover:bg-destructive/10 gap-2"
                 >
                   <Trash2 className="w-4 h-4" />
                   Delete

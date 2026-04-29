@@ -191,7 +191,7 @@ export function SummaryTab({
                                       Edit
                                     </DropdownMenuItem>
                 )}
-                <DropdownMenuItem onClick={handleDelete} className="gap-2 cursor-pointer text-red-600">
+                <DropdownMenuItem onClick={handleDelete} className="gap-2 cursor-pointer text-destructive">
                   <Trash2 className="w-3.5 h-3.5" />
                   Delete
                 </DropdownMenuItem>

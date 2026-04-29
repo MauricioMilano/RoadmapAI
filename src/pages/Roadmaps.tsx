@@ -48,8 +48,8 @@ export default function Roadmaps() {
       <div className="px-4 py-6 space-y-3">
         {roadmaps.length === 0 ? (
           <div className="text-center py-16">
-            <div className="p-4 rounded-full bg-indigo-50 w-fit mx-auto mb-4">
-              <Map className="w-8 h-8 text-indigo-500" />
+            <div className="p-4 rounded-full bg-primary/10 w-fit mx-auto mb-4">
+              <Map className="w-8 h-8 text-primary" />
             </div>
             <h2 className="text-lg font-semibold text-foreground mb-1">No roadmaps yet</h2>
                         <p className="text-sm text-muted-foreground mb-4">
