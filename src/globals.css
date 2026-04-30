@@ -51,36 +51,36 @@
     --sidebar-ring: 239 84% 67%;
 
     /* Component-specific */
-        --hero-gradient-start: 239 84% 67%;
-        --hero-gradient-end: 262 83% 58%;
-        --chat-user-bubble: 239 84% 67%;
-        --chat-user-bubble-foreground: 210 40% 98%;
-        --chat-assistant-bubble: 0 0% 100%;
-        --chat-assistant-bubble-foreground: 222.2 84% 4.9%;
-        --quiz-correct: 142 76% 36%;
-        --quiz-incorrect: 0 84.2% 60.2%;
-        --quiz-option-selected: 239 84% 67%;
-        --flashcard-front: 0 0% 100%;
-        --flashcard-back: 239 84% 67%;
-        --flashcard-back-border: 239 84% 67%;
-        --status-success: 142 76% 36%;
-        --status-warning: 48 96% 53%;
-        --status-locked: 48 96% 53%;
-        --status-encrypted: 142 76% 36%;
-        
-        /* UI Elements */
-                --summary-gradient-from: 239 84% 67%;
-                --summary-gradient-to: 262 83% 58%;
-                --summary-border: 239 84% 67%;
-                --icon-primary: 239 84% 67%;
-                --icon-secondary: 142 76% 36%;
-                --icon-muted: 215.4 16.3% 46.9%;
-                
-                /* Feedback */
-                --feedback-background: 239 84% 67%;
-                --feedback-text: 239 84% 90%;
-                --feedback-label: 239 84% 80%;
-              }
+    --hero-gradient-start: 239 84% 67%;
+    --hero-gradient-end: 262 83% 58%;
+    --chat-user-bubble: 239 84% 67%;
+    --chat-user-bubble-foreground: 210 40% 98%;
+    --chat-assistant-bubble: 0 0% 100%;
+    --chat-assistant-bubble-foreground: 222.2 84% 4.9%;
+    --quiz-correct: 142 76% 36%;
+    --quiz-incorrect: 0 84.2% 60.2%;
+    --quiz-option-selected: 239 84% 67%;
+    --flashcard-front: 0 0% 100%;
+    --flashcard-back: 239 84% 67%;
+    --flashcard-back-border: 239 84% 67%;
+    --status-success: 142 76% 36%;
+    --status-warning: 48 96% 53%;
+    --status-locked: 48 96% 53%;
+    --status-encrypted: 142 76% 36%;
+    
+    /* UI Elements */
+    --summary-gradient-from: 239 84% 67%;
+    --summary-gradient-to: 262 83% 58%;
+    --summary-border: 239 84% 67%;
+    --icon-primary: 239 84% 67%;
+    --icon-secondary: 142 76% 36%;
+    --icon-muted: 215.4 16.3% 46.9%;
+    
+    /* Feedback */
+    --feedback-background: 239 84% 67%;
+    --feedback-text: 239 84% 90%;
+    --feedback-label: 239 84% 80%;
+  }
 
   .dark {
     --background: 222 47% 11%;
@@ -141,24 +141,522 @@
     --flashcard-back: 239 84% 67%;
     --flashcard-back-border: 239 84% 67%;
     --status-success: 142 76% 36%;
-        --status-warning: 48 96% 53%;
-        --status-locked: 48 96% 53%;
-        --status-encrypted: 142 76% 36%;
-        
-        /* UI Elements */
-                --summary-gradient-from: 239 84% 67%;
-                --summary-gradient-to: 262 83% 58%;
-                --summary-border: 239 84% 67%;
-                --icon-primary: 239 84% 67%;
-                --icon-secondary: 142 76% 36%;
-                --icon-muted: 215 20% 65%;
-                
-                /* Feedback */
-                --feedback-background: 239 84% 67%;
-                --feedback-text: 239 84% 90%;
-                --feedback-label: 239 84% 80%;
-              }
-            }
+    --status-warning: 48 96% 53%;
+    --status-locked: 48 96% 53%;
+    --status-encrypted: 142 76% 36%;
+    
+    /* UI Elements */
+    --summary-gradient-from: 239 84% 67%;
+    --summary-gradient-to: 262 83% 58%;
+    --summary-border: 239 84% 67%;
+    --icon-primary: 239 84% 67%;
+    --icon-secondary: 142 76% 36%;
+    --icon-muted: 215 20% 65%;
+    
+    /* Feedback */
+    --feedback-background: 239 84% 67%;
+    --feedback-text: 239 84% 90%;
+    --feedback-label: 239 84% 80%;
+  }
+}
+
+/* ===========================================
+   THEME PALETTES
+   These classes override :root variables.
+   They are toggled on <html> via ThemeContext.
+   =========================================== */
+
+/* ---- FOREST (Green) ---- */
+.theme-forest {
+  --background: 120 30% 98%;
+  --foreground: 120 50% 5%;
+  --card: 0 0% 100%;
+  --card-foreground: 120 50% 5%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 120 50% 5%;
+  --primary: 142 76% 36%;
+  --primary-foreground: 120 40% 97%;
+  --secondary: 140 40% 90%;
+  --secondary-foreground: 142 50% 15%;
+  --muted: 120 20% 95%;
+  --muted-foreground: 120 15% 40%;
+  --accent: 140 30% 92%;
+  --accent-foreground: 142 60% 15%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 76% 36%;
+  --success-foreground: 120 40% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 89% 48%;
+  --info-foreground: 210 40% 98%;
+  --border: 140 20% 88%;
+  --input: 140 20% 88%;
+  --ring: 142 76% 36%;
+  --sidebar-background: 120 25% 96%;
+  --sidebar-foreground: 120 40% 20%;
+  --sidebar-primary: 142 76% 36%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 140 25% 90%;
+  --sidebar-accent-foreground: 142 60% 15%;
+  --sidebar-border: 140 15% 85%;
+  --sidebar-ring: 142 76% 36%;
+  --hero-gradient-start: 142 76% 36%;
+  --hero-gradient-end: 160 70% 30%;
+  --chat-user-bubble: 142 76% 36%;
+  --chat-user-bubble-foreground: 120 40% 97%;
+  --chat-assistant-bubble: 0 0% 100%;
+  --chat-assistant-bubble-foreground: 120 50% 5%;
+  --quiz-correct: 142 76% 36%;
+  --quiz-incorrect: 0 70% 50%;
+  --quiz-option-selected: 142 76% 36%;
+  --flashcard-front: 0 0% 100%;
+  --flashcard-back: 142 76% 36%;
+  --flashcard-back-border: 142 76% 36%;
+  --status-success: 142 76% 36%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 142 76% 36%;
+  --summary-gradient-from: 142 76% 36%;
+  --summary-gradient-to: 160 70% 30%;
+  --summary-border: 142 76% 36%;
+  --icon-primary: 142 76% 36%;
+  --icon-secondary: 160 70% 30%;
+  --icon-muted: 120 15% 40%;
+  --feedback-background: 142 76% 36%;
+  --feedback-text: 142 60% 90%;
+  --feedback-label: 142 50% 80%;
+}
+
+.theme-forest.dark {
+  --background: 140 50% 8%;
+  --foreground: 120 20% 95%;
+  --card: 140 40% 12%;
+  --card-foreground: 120 20% 95%;
+  --popover: 140 40% 12%;
+  --popover-foreground: 120 20% 95%;
+  --primary: 142 76% 36%;
+  --primary-foreground: 120 40% 97%;
+  --secondary: 142 50% 18%;
+  --secondary-foreground: 120 20% 95%;
+  --muted: 140 30% 15%;
+  --muted-foreground: 120 15% 60%;
+  --accent: 142 40% 16%;
+  --accent-foreground: 120 20% 95%;
+  --destructive: 0 60% 40%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 76% 36%;
+  --success-foreground: 120 40% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 89% 48%;
+  --info-foreground: 210 40% 98%;
+  --border: 140 30% 18%;
+  --input: 140 30% 18%;
+  --ring: 142 76% 36%;
+  --sidebar-background: 140 45% 10%;
+  --sidebar-foreground: 120 20% 90%;
+  --sidebar-primary: 142 76% 36%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 142 35% 16%;
+  --sidebar-accent-foreground: 120 20% 95%;
+  --sidebar-border: 140 25% 18%;
+  --sidebar-ring: 142 76% 36%;
+  --hero-gradient-start: 142 76% 36%;
+  --hero-gradient-end: 160 70% 30%;
+  --chat-user-bubble: 142 76% 36%;
+  --chat-user-bubble-foreground: 120 40% 97%;
+  --chat-assistant-bubble: 140 40% 12%;
+  --chat-assistant-bubble-foreground: 120 20% 95%;
+  --quiz-correct: 142 76% 36%;
+  --quiz-incorrect: 0 60% 40%;
+  --quiz-option-selected: 142 76% 36%;
+  --flashcard-front: 140 40% 12%;
+  --flashcard-back: 142 76% 36%;
+  --flashcard-back-border: 142 76% 36%;
+  --status-success: 142 76% 36%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 142 76% 36%;
+  --summary-gradient-from: 142 76% 36%;
+  --summary-gradient-to: 160 70% 30%;
+  --summary-border: 142 76% 36%;
+  --icon-primary: 142 76% 36%;
+  --icon-secondary: 160 70% 30%;
+  --icon-muted: 120 15% 60%;
+  --feedback-background: 142 76% 36%;
+  --feedback-text: 142 60% 90%;
+  --feedback-label: 142 50% 80%;
+}
+
+/* ---- OCEAN (Blue/Teal) ---- */
+.theme-ocean {
+  --background: 210 40% 98%;
+  --foreground: 210 60% 5%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 60% 5%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 210 60% 5%;
+  --primary: 199 89% 48%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 199 60% 88%;
+  --secondary-foreground: 199 70% 15%;
+  --muted: 210 30% 95%;
+  --muted-foreground: 210 15% 45%;
+  --accent: 199 40% 92%;
+  --accent-foreground: 199 70% 15%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 160 70% 40%;
+  --success-foreground: 160 30% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 89% 48%;
+  --info-foreground: 210 40% 98%;
+  --border: 210 25% 88%;
+  --input: 210 25% 88%;
+  --ring: 199 89% 48%;
+  --sidebar-background: 210 30% 96%;
+  --sidebar-foreground: 210 40% 20%;
+  --sidebar-primary: 199 89% 48%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 199 35% 90%;
+  --sidebar-accent-foreground: 199 70% 15%;
+  --sidebar-border: 210 20% 85%;
+  --sidebar-ring: 199 89% 48%;
+  --hero-gradient-start: 199 89% 48%;
+  --hero-gradient-end: 220 80% 50%;
+  --chat-user-bubble: 199 89% 48%;
+  --chat-user-bubble-foreground: 210 40% 98%;
+  --chat-assistant-bubble: 0 0% 100%;
+  --chat-assistant-bubble-foreground: 210 60% 5%;
+  --quiz-correct: 160 70% 40%;
+  --quiz-incorrect: 0 70% 50%;
+  --quiz-option-selected: 199 89% 48%;
+  --flashcard-front: 0 0% 100%;
+  --flashcard-back: 199 89% 48%;
+  --flashcard-back-border: 199 89% 48%;
+  --status-success: 160 70% 40%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 160 70% 40%;
+  --summary-gradient-from: 199 89% 48%;
+  --summary-gradient-to: 220 80% 50%;
+  --summary-border: 199 89% 48%;
+  --icon-primary: 199 89% 48%;
+  --icon-secondary: 160 70% 40%;
+  --icon-muted: 210 15% 45%;
+  --feedback-background: 199 89% 48%;
+  --feedback-text: 199 70% 90%;
+  --feedback-label: 199 60% 80%;
+}
+
+.theme-ocean.dark {
+  --background: 210 50% 10%;
+  --foreground: 210 30% 95%;
+  --card: 210 45% 13%;
+  --card-foreground: 210 30% 95%;
+  --popover: 210 45% 13%;
+  --popover-foreground: 210 30% 95%;
+  --primary: 199 89% 48%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 199 60% 18%;
+  --secondary-foreground: 210 30% 95%;
+  --muted: 210 35% 16%;
+  --muted-foreground: 210 15% 60%;
+  --accent: 199 45% 18%;
+  --accent-foreground: 210 30% 95%;
+  --destructive: 0 60% 40%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 160 70% 40%;
+  --success-foreground: 160 30% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 89% 48%;
+  --info-foreground: 210 40% 98%;
+  --border: 210 35% 18%;
+  --input: 210 35% 18%;
+  --ring: 199 89% 48%;
+  --sidebar-background: 210 45% 11%;
+  --sidebar-foreground: 210 30% 90%;
+  --sidebar-primary: 199 89% 48%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 199 40% 18%;
+  --sidebar-accent-foreground: 210 30% 95%;
+  --sidebar-border: 210 30% 18%;
+  --sidebar-ring: 199 89% 48%;
+  --hero-gradient-start: 199 89% 48%;
+  --hero-gradient-end: 220 80% 50%;
+  --chat-user-bubble: 199 89% 48%;
+  --chat-user-bubble-foreground: 210 40% 98%;
+  --chat-assistant-bubble: 210 45% 13%;
+  --chat-assistant-bubble-foreground: 210 30% 95%;
+  --quiz-correct: 160 70% 40%;
+  --quiz-incorrect: 0 60% 40%;
+  --quiz-option-selected: 199 89% 48%;
+  --flashcard-front: 210 45% 13%;
+  --flashcard-back: 199 89% 48%;
+  --flashcard-back-border: 199 89% 48%;
+  --status-success: 160 70% 40%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 160 70% 40%;
+  --summary-gradient-from: 199 89% 48%;
+  --summary-gradient-to: 220 80% 50%;
+  --summary-border: 199 89% 48%;
+  --icon-primary: 199 89% 48%;
+  --icon-secondary: 160 70% 40%;
+  --icon-muted: 210 15% 60%;
+  --feedback-background: 199 89% 48%;
+  --feedback-text: 199 70% 90%;
+  --feedback-label: 199 60% 80%;
+}
+
+/* ---- SUNSET (Warm Orange/Amber) ---- */
+.theme-sunset {
+  --background: 30 40% 98%;
+  --foreground: 15 60% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 15 60% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 15 60% 10%;
+  --primary: 24 95% 53%;
+  --primary-foreground: 30 40% 98%;
+  --secondary: 30 70% 88%;
+  --secondary-foreground: 24 80% 15%;
+  --muted: 30 30% 94%;
+  --muted-foreground: 15 20% 45%;
+  --accent: 30 50% 92%;
+  --accent-foreground: 24 80% 15%;
+  --destructive: 0 75% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 50% 40%;
+  --success-foreground: 120 30% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 70% 50%;
+  --info-foreground: 210 40% 98%;
+  --border: 30 30% 86%;
+  --input: 30 30% 86%;
+  --ring: 24 95% 53%;
+  --sidebar-background: 30 35% 95%;
+  --sidebar-foreground: 15 40% 20%;
+  --sidebar-primary: 24 95% 53%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 30 40% 90%;
+  --sidebar-accent-foreground: 24 80% 15%;
+  --sidebar-border: 30 25% 83%;
+  --sidebar-ring: 24 95% 53%;
+  --hero-gradient-start: 24 95% 53%;
+  --hero-gradient-end: 15 85% 50%;
+  --chat-user-bubble: 24 95% 53%;
+  --chat-user-bubble-foreground: 30 40% 98%;
+  --chat-assistant-bubble: 0 0% 100%;
+  --chat-assistant-bubble-foreground: 15 60% 10%;
+  --quiz-correct: 142 50% 40%;
+  --quiz-incorrect: 0 75% 50%;
+  --quiz-option-selected: 24 95% 53%;
+  --flashcard-front: 0 0% 100%;
+  --flashcard-back: 24 95% 53%;
+  --flashcard-back-border: 24 95% 53%;
+  --status-success: 142 50% 40%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 142 50% 40%;
+  --summary-gradient-from: 24 95% 53%;
+  --summary-gradient-to: 15 85% 50%;
+  --summary-border: 24 95% 53%;
+  --icon-primary: 24 95% 53%;
+  --icon-secondary: 142 50% 40%;
+  --icon-muted: 15 20% 45%;
+  --feedback-background: 24 95% 53%;
+  --feedback-text: 24 60% 90%;
+  --feedback-label: 24 50% 80%;
+}
+
+.theme-sunset.dark {
+  --background: 15 50% 10%;
+  --foreground: 30 30% 95%;
+  --card: 15 45% 14%;
+  --card-foreground: 30 30% 95%;
+  --popover: 15 45% 14%;
+  --popover-foreground: 30 30% 95%;
+  --primary: 24 95% 53%;
+  --primary-foreground: 30 40% 98%;
+  --secondary: 24 50% 20%;
+  --secondary-foreground: 30 30% 95%;
+  --muted: 15 30% 18%;
+  --muted-foreground: 30 15% 60%;
+  --accent: 24 40% 18%;
+  --accent-foreground: 30 30% 95%;
+  --destructive: 0 60% 42%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 50% 40%;
+  --success-foreground: 120 30% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 70% 50%;
+  --info-foreground: 210 40% 98%;
+  --border: 15 30% 20%;
+  --input: 15 30% 20%;
+  --ring: 24 95% 53%;
+  --sidebar-background: 15 45% 12%;
+  --sidebar-foreground: 30 25% 90%;
+  --sidebar-primary: 24 95% 53%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 24 35% 18%;
+  --sidebar-accent-foreground: 30 30% 95%;
+  --sidebar-border: 15 25% 20%;
+  --sidebar-ring: 24 95% 53%;
+  --hero-gradient-start: 24 95% 53%;
+  --hero-gradient-end: 15 85% 50%;
+  --chat-user-bubble: 24 95% 53%;
+  --chat-user-bubble-foreground: 30 40% 98%;
+  --chat-assistant-bubble: 15 45% 14%;
+  --chat-assistant-bubble-foreground: 30 30% 95%;
+  --quiz-correct: 142 50% 40%;
+  --quiz-incorrect: 0 60% 42%;
+  --quiz-option-selected: 24 95% 53%;
+  --flashcard-front: 15 45% 14%;
+  --flashcard-back: 24 95% 53%;
+  --flashcard-back-border: 24 95% 53%;
+  --status-success: 142 50% 40%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 142 50% 40%;
+  --summary-gradient-from: 24 95% 53%;
+  --summary-gradient-to: 15 85% 50%;
+  --summary-border: 24 95% 53%;
+  --icon-primary: 24 95% 53%;
+  --icon-secondary: 142 50% 40%;
+  --icon-muted: 30 15% 60%;
+  --feedback-background: 24 95% 53%;
+  --feedback-text: 24 60% 90%;
+  --feedback-label: 24 50% 80%;
+}
+
+/* ---- MIDNIGHT (Deep Indigo/Purple) ---- */
+.theme-midnight {
+  --background: 230 25% 97%;
+  --foreground: 230 50% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 230 50% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 230 50% 8%;
+  --primary: 226 70% 55%;
+  --primary-foreground: 230 30% 98%;
+  --secondary: 226 50% 90%;
+  --secondary-foreground: 226 60% 15%;
+  --muted: 230 20% 94%;
+  --muted-foreground: 230 15% 45%;
+  --accent: 230 30% 92%;
+  --accent-foreground: 226 60% 15%;
+  --destructive: 0 75% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 50% 40%;
+  --success-foreground: 120 30% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 70% 50%;
+  --info-foreground: 210 40% 98%;
+  --border: 230 20% 86%;
+  --input: 230 20% 86%;
+  --ring: 226 70% 55%;
+  --sidebar-background: 230 20% 95%;
+  --sidebar-foreground: 230 40% 20%;
+  --sidebar-primary: 226 70% 55%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 230 25% 90%;
+  --sidebar-accent-foreground: 226 60% 15%;
+  --sidebar-border: 230 15% 83%;
+  --sidebar-ring: 226 70% 55%;
+  --hero-gradient-start: 226 70% 55%;
+  --hero-gradient-end: 260 70% 50%;
+  --chat-user-bubble: 226 70% 55%;
+  --chat-user-bubble-foreground: 230 30% 98%;
+  --chat-assistant-bubble: 0 0% 100%;
+  --chat-assistant-bubble-foreground: 230 50% 8%;
+  --quiz-correct: 142 50% 40%;
+  --quiz-incorrect: 0 75% 50%;
+  --quiz-option-selected: 226 70% 55%;
+  --flashcard-front: 0 0% 100%;
+  --flashcard-back: 226 70% 55%;
+  --flashcard-back-border: 226 70% 55%;
+  --status-success: 142 50% 40%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 142 50% 40%;
+  --summary-gradient-from: 226 70% 55%;
+  --summary-gradient-to: 260 70% 50%;
+  --summary-border: 226 70% 55%;
+  --icon-primary: 226 70% 55%;
+  --icon-secondary: 142 50% 40%;
+  --icon-muted: 230 15% 45%;
+  --feedback-background: 226 70% 55%;
+  --feedback-text: 226 50% 90%;
+  --feedback-label: 226 40% 80%;
+}
+
+.theme-midnight.dark {
+  --background: 226 50% 8%;
+  --foreground: 230 20% 95%;
+  --card: 226 45% 12%;
+  --card-foreground: 230 20% 95%;
+  --popover: 226 45% 12%;
+  --popover-foreground: 230 20% 95%;
+  --primary: 235 70% 60%;
+  --primary-foreground: 230 30% 98%;
+  --secondary: 226 50% 18%;
+  --secondary-foreground: 230 20% 95%;
+  --muted: 226 30% 16%;
+  --muted-foreground: 230 15% 60%;
+  --accent: 226 35% 18%;
+  --accent-foreground: 230 20% 95%;
+  --destructive: 0 60% 40%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 50% 40%;
+  --success-foreground: 120 30% 97%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 38 50% 10%;
+  --info: 199 70% 50%;
+  --info-foreground: 210 40% 98%;
+  --border: 226 30% 18%;
+  --input: 226 30% 18%;
+  --ring: 235 70% 60%;
+  --sidebar-background: 226 45% 9%;
+  --sidebar-foreground: 230 20% 90%;
+  --sidebar-primary: 235 70% 60%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 226 30% 16%;
+  --sidebar-accent-foreground: 230 20% 95%;
+  --sidebar-border: 226 25% 18%;
+  --sidebar-ring: 235 70% 60%;
+  --hero-gradient-start: 235 70% 60%;
+  --hero-gradient-end: 260 70% 55%;
+  --chat-user-bubble: 235 70% 60%;
+  --chat-user-bubble-foreground: 230 30% 98%;
+  --chat-assistant-bubble: 226 45% 12%;
+  --chat-assistant-bubble-foreground: 230 20% 95%;
+  --quiz-correct: 142 50% 40%;
+  --quiz-incorrect: 0 60% 40%;
+  --quiz-option-selected: 235 70% 60%;
+  --flashcard-front: 226 45% 12%;
+  --flashcard-back: 235 70% 60%;
+  --flashcard-back-border: 235 70% 60%;
+  --status-success: 142 50% 40%;
+  --status-warning: 38 92% 50%;
+  --status-locked: 38 92% 50%;
+  --status-encrypted: 142 50% 40%;
+  --summary-gradient-from: 235 70% 60%;
+  --summary-gradient-to: 260 70% 55%;
+  --summary-border: 235 70% 60%;
+  --icon-primary: 235 70% 60%;
+  --icon-secondary: 142 50% 40%;
+  --icon-muted: 230 15% 60%;
+  --feedback-background: 235 70% 60%;
+  --feedback-text: 235 50% 90%;
+  --feedback-label: 235 40% 80%;
+}
 
 @layer base {
   * {

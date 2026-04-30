@@ -1,64 +1,91 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
+import type { ThemeName } from '@/lib/theme';
 
-export type Theme = 'light' | 'dark' | 'system';
+export type Brightness = 'light' | 'dark' | 'system';
 
 interface ThemeContextType {
-  theme: Theme;
-  resolvedTheme: 'light' | 'dark';
-  setTheme: (theme: Theme) => void;
+  brightness: Brightness;
+  resolvedBrightness: 'light' | 'dark';
+  themeName: ThemeName;
+  setBrightness: (brightness: Brightness) => void;
+  setThemeName: (themeName: ThemeName) => void;
 }
 
 export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-function getInitialTheme(): Theme {
-  const stored = localStorage.getItem('theme');
+function getInitialBrightness(): Brightness {
+  const stored = localStorage.getItem('theme-brightness');
   if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
   return 'system';
 }
 
-function getSystemTheme(): 'light' | 'dark' {
+function getInitialThemeName(): ThemeName {
+  const stored = localStorage.getItem('theme-name');
+  if (stored === 'forest' || stored === 'ocean' || stored === 'sunset' || stored === 'midnight') return stored;
+  return 'default';
+}
+
+function getSystemBrightness(): 'light' | 'dark' {
   if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
   return 'light';
 }
 
-function applyTheme(resolved: 'light' | 'dark') {
+function applyTheme(resolved: 'light' | 'dark', themeName: ThemeName) {
   const root = document.documentElement;
+  
+  // Keep existing .dark class for brightness
   if (resolved === 'dark') {
     root.classList.add('dark');
   } else {
     root.classList.remove('dark');
   }
+  
+  // Apply theme-name class for palette, remove all others
+  const themeNames: ThemeName[] = ['default', 'forest', 'ocean', 'sunset', 'midnight'];
+  for (const name of themeNames) {
+    if (name === themeName) {
+      root.classList.add(`theme-${name}`);
+    } else {
+      root.classList.remove(`theme-${name}`);
+    }
+  }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  const [brightness, setBrightnessState] = useState<Brightness>(getInitialBrightness);
+  const [themeName, setThemeNameState] = useState<ThemeName>(getInitialThemeName);
 
-  const resolvedTheme = theme === 'system' ? getSystemTheme() : theme;
+  const resolvedBrightness: 'light' | 'dark' = brightness === 'system' ? getSystemBrightness() : brightness;
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
+  const setBrightness = useCallback((newBrightness: Brightness) => {
+    setBrightnessState(newBrightness);
+    localStorage.setItem('theme-brightness', newBrightness);
+  }, []);
 
-  // Apply theme whenever resolved theme changes
+  const setThemeName = useCallback((newThemeName: ThemeName) => {
+    setThemeNameState(newThemeName);
+    localStorage.setItem('theme-name', newThemeName);
+  }, []);
+
+  // Apply theme whenever resolved brightness or theme name changes
   useEffect(() => {
-    applyTheme(resolvedTheme);
-  }, [resolvedTheme]);
+    applyTheme(resolvedBrightness, themeName);
+  }, [resolvedBrightness, themeName]);
 
-  // Listen for system preference changes
+  // Listen for system brightness preference changes
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = () => {
-      if (theme === 'system') {
-        applyTheme(getSystemTheme());
+      if (brightness === 'system') {
+        applyTheme(getSystemBrightness(), themeName);
       }
     };
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [theme]);
+  }, [brightness, themeName]);
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
+    <ThemeContext.Provider value={{ brightness, resolvedBrightness, themeName, setBrightness, setThemeName }}>
       {children}
     </ThemeContext.Provider>
   );

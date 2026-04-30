@@ -1,29 +1,34 @@
 import { useContext } from 'react';
 import { ThemeContext } from '@/contexts/ThemeContext';
-import { themeTokens, themes, type ThemeName } from '@/lib/theme';
+import { themeTokens, themes, type ThemeName, type Brightness } from '@/lib/theme';
 
 /**
  * Hook for accessing theme tokens in components
  * 
  * @example
- * const { theme, tokens } = useTheme();
+ * const { brightness, themeName, tokens } = useTheme();
  * // Use tokens.nav.active for navigation active state
  */
 export function useTheme() {
-  const { theme } = useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+  const { brightness, themeName } = context;
   
   // Get the appropriate token based on current theme
   const getToken = <K extends keyof typeof themeTokens>(token: K) => {
     return themeTokens[token];
   };
   
-  // Get current theme colors
+  // Get current theme colors (need to map brightness to the Record key)
   const getThemeColors = () => {
-    return themes[theme as ThemeName].colors;
+    const resolved: Brightness = brightness === 'system'
+      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : brightness;
+    return themes[themeName][resolved].colors;
   };
   
   return { 
-    theme, 
+    brightness,
+    themeName,
     getToken, 
     tokens: themeTokens,
     colors: getThemeColors(),
@@ -33,8 +38,8 @@ export function useTheme() {
 /**
  * Hook for getting CSS variable values for a specific theme
  */
-export function useThemeCSSVars(themeName: ThemeName) {
-  const themeColors = themes[themeName].colors;
+export function useThemeCSSVars(themeName: ThemeName, brightness: Brightness) {
+  const themeColors = themes[themeName][brightness].colors;
   
   return {
     // Base colors
@@ -84,21 +89,21 @@ export function useThemeCSSVars(themeName: ThemeName) {
     '--flashcard-back': themeColors.flashcard.back,
     '--flashcard-back-border': themeColors.flashcard.backBorder,
     '--status-success': themeColors.status.success,
-        '--status-warning': themeColors.status.warning,
-        '--status-locked': themeColors.status.locked,
-        '--status-encrypted': themeColors.status.encrypted,
-        
-        // UI Elements
-                '--summary-gradient-from': themeColors.summary.gradientFrom,
-                '--summary-gradient-to': themeColors.summary.gradientTo,
-                '--summary-border': themeColors.summary.border,
-                '--icon-primary': themeColors.icon.primary,
-                '--icon-secondary': themeColors.icon.secondary,
-                '--icon-muted': themeColors.icon.muted,
-                
-                // Feedback
-                '--feedback-background': themeColors.feedback.background,
-                '--feedback-text': themeColors.feedback.text,
-                '--feedback-label': themeColors.feedback.label,
-              };
-    }
+    '--status-warning': themeColors.status.warning,
+    '--status-locked': themeColors.status.locked,
+    '--status-encrypted': themeColors.status.encrypted,
+    
+    // UI Elements
+    '--summary-gradient-from': themeColors.summary.gradientFrom,
+    '--summary-gradient-to': themeColors.summary.gradientTo,
+    '--summary-border': themeColors.summary.border,
+    '--icon-primary': themeColors.icon.primary,
+    '--icon-secondary': themeColors.icon.secondary,
+    '--icon-muted': themeColors.icon.muted,
+    
+    // Feedback
+    '--feedback-background': themeColors.feedback.background,
+    '--feedback-text': themeColors.feedback.text,
+    '--feedback-label': themeColors.feedback.label,
+  };
+}
